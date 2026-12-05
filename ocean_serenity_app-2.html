@@ -1,0 +1,3224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Serenity — Designed for a Better-Feeling Life</title>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            abyss: '#041421',
+                            deep: '#072235',
+                            mid: '#0c3b59',
+                            teal: '#126e82',
+                            aqua: '#51c4d3',
+                            light: '#d8f3f8',
+                        }
+                    },
+                    boxShadow: {
+                        glass: '0 8px 32px rgba(2, 12, 24, 0.38)',
+                        glow: '0 0 36px rgba(81, 196, 211, 0.16)',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Base Ocean Background & Caustics */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(155deg, #041421 0%, #082940 38%, #0d4563 72%, #115e75 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Subtle animated ocean light caustics */
+        .caustic-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(75px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.28;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .caustic-1 {
+            width: 42vw;
+            height: 42vw;
+            max-width: 540px;
+            max-height: 540px;
+            top: -12%;
+            left: -8%;
+            background: radial-gradient(circle, rgba(81, 196, 211, 0.45) 0%, rgba(18, 110, 130, 0) 70%);
+        }
+        .caustic-2 {
+            width: 38vw;
+            height: 38vw;
+            max-width: 480px;
+            max-height: 480px;
+            bottom: -10%;
+            right: -6%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.35) 0%, rgba(7, 34, 53, 0) 70%);
+            animation-delay: -6s;
+            animation-duration: 22s;
+        }
+        .caustic-3 {
+            width: 30vw;
+            height: 30vw;
+            max-width: 380px;
+            max-height: 380px;
+            top: 40%;
+            left: 55%;
+            background: radial-gradient(circle, rgba(165, 243, 252, 0.22) 0%, rgba(12, 59, 89, 0) 70%);
+            animation-delay: -11s;
+            animation-duration: 25s;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(24px, -18px) scale(1.06); }
+            100% { transform: translate(-18px, 22px) scale(0.96); }
+        }
+
+        /* Gentle rising ocean bubbles */
+        .bubble {
+            position: fixed;
+            bottom: -40px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            pointer-events: none;
+            z-index: 0;
+            animation: rise linear infinite;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            15% { opacity: 0.45; }
+            85% { opacity: 0.25; }
+            100% { transform: translateY(-110vh) translateX(18px); opacity: 0; }
+        }
+
+        /* Frosted Glass Panel */
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        /* Tab transition states */
+        .tab-panel {
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .tab-panel.hidden-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        .tab-panel.active-panel {
+            display: block;
+            animation: fadeSlideIn 0.38s ease forwards;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Release Worry Dissolve & Float-Away Animation */
+        .dissolving {
+            animation: dissolveFloat 20s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes dissolveFloat {
+            0% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: translateY(0) scale(1);
+            }
+            25% {
+                opacity: 0.78;
+                filter: blur(3px);
+                transform: translateY(-8px) scale(0.99);
+            }
+            60% {
+                opacity: 0.42;
+                filter: blur(9px);
+                transform: translateY(-22px) scale(0.96);
+            }
+            100% {
+                opacity: 0;
+                filter: blur(18px);
+                transform: translateY(-38px) scale(0.92);
+            }
+        }
+
+        /* Subtle Custom Scrollbar */
+        .ocean-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .ocean-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 9999px;
+        }
+        .ocean-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.22);
+            border-radius: 9999px;
+        }
+        .ocean-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.38);
+        }
+
+        /* Life Colors Gentle Color Shift Orb */
+        .lc-orb-shift {
+            background-image: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 46%, rgba(4, 20, 33, 0.38) 100%);
+            transition: background-color 4s ease-in-out, border-color 4s ease-in-out, box-shadow 4s ease-in-out;
+        }
+
+        /* Life Colors Subtle Text Transition */
+        .lc-text-fade {
+            transition: opacity 0.65s ease-in-out, transform 0.65s ease-in-out;
+            will-change: opacity, transform;
+        }
+        .lc-text-fade.lc-text-fading {
+            opacity: 0;
+            transform: translateY(3px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-white antialiased selection:bg-ocean-aqua/40 selection:text-white">
+
+    <!-- Ambient Ocean Caustics & Bubbles -->
+    <div class="caustic-orb caustic-1" aria-hidden="true"></div>
+    <div class="caustic-orb caustic-2" aria-hidden="true"></div>
+    <div class="caustic-orb caustic-3" aria-hidden="true"></div>
+    <div id="bubble-layer" aria-hidden="true"></div>
+
+    <!-- Main Page Wrapper -->
+    <div class="relative z-10 flex-1 flex flex-col w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-8">
+
+        <!-- Header -->
+        <header class="w-full pt-5 pb-4 flex flex-col items-center">
+            <!-- Top Row: Interactive Lotus Petal Tracker & Pause Control (Top-Left) + References Button (Top-Right) -->
+            <div class="w-full flex items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button
+                        id="petal-tracker"
+                        type="button"
+                        class="group flex items-center gap-2.5 sm:gap-3 bg-black/25 backdrop-blur-md px-3.5 py-2 rounded-2xl border transition-all duration-300 hover:bg-white/15 hover:scale-[1.02] cursor-pointer text-left"
+                        title="Open your Lotus Journey"
+                        aria-label="Open Lotus Journey"
+                    >
+                        <!-- Dynamically populated by JavaScript -->
+                    </button>
+
+                    <button
+                        id="pause-toggle-btn"
+                        type="button"
+                        class="inline-flex items-center gap-1.5 bg-black/25 hover:bg-white/15 backdrop-blur-md px-3 py-2.5 rounded-2xl border border-white/15 hover:border-white/30 text-xs sm:text-sm font-medium text-ocean-light/90 hover:text-white transition-all duration-300 cursor-pointer shrink-0"
+                        title="Pause Lotus progression for 27+ hour breaks without penalties"
+                        aria-label="Pause or resume Lotus progression"
+                    >
+                        <!-- Dynamically populated by JavaScript -->
+                    </button>
+                </div>
+
+                <button
+                    id="open-references-header-btn"
+                    type="button"
+                    class="open-references-trigger inline-flex items-center gap-2 bg-black/25 hover:bg-white/15 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-white/15 hover:border-white/30 text-xs sm:text-sm font-medium text-ocean-light/90 hover:text-white transition-all duration-200 cursor-pointer shrink-0"
+                    aria-label="Open References and Sources"
+                >
+                    <svg class="w-4 h-4 text-ocean-aqua shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <span class="hidden sm:inline">References &amp; Sources</span>
+                    <span class="sm:hidden">Sources</span>
+                </button>
+            </div>
+
+            <!-- Brand Title & Tagline -->
+            <div class="text-center mt-1 mb-2">
+                <button
+                    id="home-title-btn"
+                    type="button"
+                    class="group cursor-pointer focus:outline-none"
+                    title="Return to Start Page"
+                    aria-label="Return to Ocean Serenity Start Page"
+                >
+                    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white drop-shadow-md group-hover:text-ocean-light transition-colors duration-200">Ocean Serenity</h1>
+                </button>
+                <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-ocean-light/80 mt-2 font-medium">
+                    Designed for a Better-Feeling Life.
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="flex-1 flex flex-col items-center w-full py-3 gap-6">
+
+            <!-- Harmonious 7-Activity Glassmorphic Navigation -->
+            <nav
+                aria-label="Wellness Activities"
+                class="flex flex-wrap items-center justify-center gap-2 bg-black/20 p-2.5 rounded-2xl backdrop-blur-md border border-white/15 shadow-glass w-full max-w-xl"
+            >
+                <button
+                    type="button"
+                    data-tab="grounding"
+                    class="tab-btn flex-1 min-w-[125px] sm:min-w-[130px] py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-white/80 hover:text-white hover:bg-white/10 border border-transparent flex items-center justify-center gap-1.5"
+                >
+                    <span>Grounding</span>
+                </button>
+                <button
+                    type="button"
+                    data-tab="release"
+                    class="tab-btn flex-1 min-w-[125px] sm:min-w-[130px] py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-white/80 hover:text-white hover:bg-white/10 border border-transparent flex items-center justify-center gap-1.5"
+                >
+                    <span>Release</span>
+                </button>
+                <button
+                    type="button"
+                    data-tab="appreciation"
+                    class="tab-btn flex-1 min-w-[125px] sm:min-w-[130px] py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-white/80 hover:text-white hover:bg-white/10 border border-transparent flex items-center justify-center gap-1.5"
+                >
+                    <span>Appreciation</span>
+                </button>
+                <button
+                    type="button"
+                    data-tab="digital-break"
+                    class="tab-btn flex-1 min-w-[140px] sm:min-w-[155px] py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-white/80 hover:text-white hover:bg-white/10 border border-transparent flex items-center justify-center gap-1.5"
+                >
+                    <span>Social Media Break</span>
+                </button>
+                <button
+                    type="button"
+                    data-tab="optimism"
+                    class="tab-btn flex-1 min-w-[125px] sm:min-w-[130px] py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-white/80 hover:text-white hover:bg-white/10 border border-transparent flex items-center justify-center gap-1.5"
+                >
+                    <span>Optimism</span>
+                </button>
+                <button
+                    type="button"
+                    data-tab="do-nice"
+                    class="tab-btn flex-1 min-w-[125px] sm:min-w-[130px] py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-white/80 hover:text-white hover:bg-white/10 border border-transparent flex items-center justify-center gap-1.5"
+                >
+                    <span>Do Nice</span>
+                </button>
+                <button
+                    type="button"
+                    data-tab="life-colors"
+                    class="tab-btn flex-1 min-w-[125px] sm:min-w-[130px] py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-white/80 hover:text-white hover:bg-white/10 border border-transparent flex items-center justify-center gap-1.5"
+                >
+                    <span>Life Colors</span>
+                </button>
+            </nav>
+
+            <!-- Gentle Variety Suggestion Banner (Shown when the same activity is completed > 3 times in a row) -->
+            <div
+                id="activity-suggestion-banner"
+                class="hidden w-full max-w-xl glass-panel rounded-2xl px-4 py-3.5 border border-ocean-aqua/40 shadow-glass flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+                role="status"
+                aria-live="polite"
+            >
+                <div class="flex items-start gap-2.5 min-w-0">
+                    <svg class="w-4 h-4 text-ocean-aqua shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    <p id="activity-suggestion-text" class="text-xs sm:text-sm text-ocean-light/95 leading-relaxed"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                    <button
+                        id="activity-suggestion-try-btn"
+                        type="button"
+                        class="px-3.5 py-1.5 rounded-xl bg-ocean-teal/85 hover:bg-ocean-teal text-white text-xs font-semibold border border-white/20 transition-all cursor-pointer"
+                    >
+                        Try Something New
+                    </button>
+                    <button
+                        id="activity-suggestion-dismiss-btn"
+                        type="button"
+                        class="p-1.5 rounded-xl text-white/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                        aria-label="Dismiss suggestion"
+                        title="Dismiss"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Activity Workspace Container -->
+            <div class="w-full max-w-xl">
+
+                <!-- Serene First-Visit Empty State & How to Use Section (Shown when no tab is selected) -->
+                <div id="empty-state" class="w-full py-6 sm:py-8 transition-opacity duration-300 space-y-6">
+                    <!-- Welcoming Prompt -->
+                    <div class="text-center px-4">
+                        <div class="flex justify-center mb-3 pointer-events-none select-none" aria-hidden="true">
+                            <svg class="w-36 h-14 drop-shadow-[0_0_16px_rgba(81,196,211,0.35)]" viewBox="0 0 180 70" fill="none">
+                                <defs>
+                                    <radialGradient id="welcomeHorizonGlow" cx="50%" cy="60%" r="50%">
+                                        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.75" />
+                                        <stop offset="55%" stop-color="#51c4d3" stop-opacity="0.30" />
+                                        <stop offset="100%" stop-color="#51c4d3" stop-opacity="0" />
+                                    </radialGradient>
+                                    <linearGradient id="welcomeWave1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#a5f3fc" stop-opacity="0" />
+                                        <stop offset="50%" stop-color="#a5f3fc" stop-opacity="0.85" />
+                                        <stop offset="100%" stop-color="#a5f3fc" stop-opacity="0" />
+                                    </linearGradient>
+                                    <linearGradient id="welcomeWave2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#51c4d3" stop-opacity="0" />
+                                        <stop offset="50%" stop-color="#51c4d3" stop-opacity="0.7" />
+                                        <stop offset="100%" stop-color="#51c4d3" stop-opacity="0" />
+                                    </linearGradient>
+                                    <linearGradient id="welcomeWave3" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+                                        <stop offset="50%" stop-color="#d8f3f8" stop-opacity="0.45" />
+                                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Soft horizon glow -->
+                                <circle cx="90" cy="36" r="28" fill="url(#welcomeHorizonGlow)" />
+                                <circle cx="90" cy="34" r="10" fill="#fef9c3" opacity="0.82" />
+                                <!-- Layered gentle ocean waves -->
+                                <path d="M16 42 C42 33, 66 50, 90 42 C114 34, 138 50, 164 42" stroke="url(#welcomeWave1)" stroke-width="2.2" stroke-linecap="round" />
+                                <path d="M28 51 C52 44, 72 58, 90 51 C108 44, 128 58, 152 51" stroke="url(#welcomeWave2)" stroke-width="1.9" stroke-linecap="round" />
+                                <path d="M44 59 C64 54, 76 64, 90 59 C104 54, 116 64, 136 59" stroke="url(#welcomeWave3)" stroke-width="1.6" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <p class="text-ocean-light/90 text-base font-light tracking-wide">
+                            Choose a practice above whenever you feel ready.
+                        </p>
+                    </div>
+
+                    <!-- How to Use Ocean Serenity Card -->
+                    <section aria-labelledby="how-to-use-heading" class="glass-panel rounded-3xl p-5 sm:p-7 shadow-glass shadow-glow w-full text-left">
+                        <div class="text-center mb-5">
+                            <h2 id="how-to-use-heading" class="text-lg sm:text-xl font-semibold text-white">How to Use Ocean Serenity</h2>
+                            <p class="text-xs sm:text-sm text-ocean-light/80 mt-1">
+                                A gentle rhythm for daily calm, resilience, and steady growth.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <!-- Step 1 -->
+                            <div class="bg-white/[0.06] border border-white/12 rounded-2xl p-4 flex items-start gap-3">
+                                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-ocean-teal/80 text-xs font-bold text-white shrink-0 mt-0.5 border border-white/20">1</span>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-white">Choose a Practice</h3>
+                                    <p class="text-xs text-ocean-light/80 mt-1 leading-relaxed">
+                                        Select any of the 7 activities above&mdash;from 5-4-3-2-1 Grounding and Release to Social Media Break, Optimism, Do Nice, and Life Colors.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="bg-white/[0.06] border border-white/12 rounded-2xl p-4 flex items-start gap-3">
+                                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-ocean-teal/80 text-xs font-bold text-white shrink-0 mt-0.5 border border-white/20">2</span>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-white">Grow Your Lotus</h3>
+                                    <p class="text-xs text-ocean-light/80 mt-1 leading-relaxed">
+                                        Complete a practice to earn <strong class="text-white font-medium">+1 petal</strong> each active day. Every <strong class="text-white font-medium">21 petals</strong> blooms into a complete Lotus and unlocks a new gemstone tier.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="bg-white/[0.06] border border-white/12 rounded-2xl p-4 flex items-start gap-3">
+                                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-ocean-teal/80 text-xs font-bold text-white shrink-0 mt-0.5 border border-white/20">3</span>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-white">Pause Without Penalties</h3>
+                                    <p class="text-xs text-ocean-light/80 mt-1 leading-relaxed">
+                                        Away from your device for 27+ hours? Tap <strong class="text-white font-medium">Pause</strong> in the top-left to protect your petals with zero missed-day deductions until you return.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div class="bg-white/[0.06] border border-white/12 rounded-2xl p-4 flex items-start gap-3">
+                                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-ocean-teal/80 text-xs font-bold text-white shrink-0 mt-0.5 border border-white/20">4</span>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-white">Explore Variety &amp; Privacy</h3>
+                                    <p class="text-xs text-ocean-light/80 mt-1 leading-relaxed">
+                                        We&rsquo;ll gently suggest a fresh practice if you repeat the same one more than 3 times. All entries stay <strong class="text-white font-medium">100% private</strong> on this device.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] sm:text-xs text-ocean-light/70 text-center mt-4 pt-3.5 border-t border-white/10">
+                            Tip: Tap the top-left Lotus tracker to view all 18 tiers, or tap <strong class="text-ocean-light font-medium">Ocean Serenity</strong> anytime to return here.
+                        </p>
+                    </section>
+                </div>
+
+                <!-- 1. Grounding (5-4-3-2-1) -->
+                <section id="tab-grounding" class="tab-panel hidden-panel w-full">
+                    <div class="glass-panel rounded-3xl p-5 sm:p-7 shadow-glass shadow-glow w-full">
+                        <div class="text-center mb-5">
+                            <h2 class="text-xl sm:text-2xl font-semibold text-white">5-4-3-2-1 Grounding</h2>
+                            <p class="text-xs sm:text-sm text-ocean-light/80 mt-1">
+                                Gently anchor your attention to the present moment through your five senses.
+                            </p>
+                            <p class="text-[11px] sm:text-xs text-ocean-light/65 mt-2">
+                                Prefer to do this off-app? Simply click <strong class="text-white/90 font-medium">Complete Grounding</strong> when you&rsquo;re finished.
+                            </p>
+                        </div>
+
+                        <div id="grounding-list" class="space-y-2.5">
+                            <!-- 5 See -->
+                            <div class="flex items-start gap-3 bg-white/[0.07] border border-white/12 rounded-2xl p-3 hover:bg-white/[0.11] transition-colors">
+                                <label class="inline-flex items-center justify-center w-11 h-11 -m-2.5 rounded-xl cursor-pointer shrink-0 hover:bg-white/10 transition-colors">
+                                    <input type="checkbox" aria-label="Mark 5 things you can see complete" class="grounding-check w-5 h-5 accent-cyan-400 rounded cursor-pointer">
+                                </label>
+                                <div class="flex-1 min-w-0">
+                                    <label for="grounding-input-5" class="flex items-center gap-2 mb-1.5">
+                                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-ocean-teal/75 text-xs font-bold text-white">5</span>
+                                        <span class="text-sm font-medium text-white">Things you can see</span>
+                                    </label>
+                                    <input id="grounding-input-5" type="text" placeholder="Soft light, a cup, the texture of a wall..." class="grounding-input w-full bg-black/20 border border-white/15 rounded-xl px-3 py-1.5 text-xs sm:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-ocean-aqua/70 transition-colors">
+                                </div>
+                            </div>
+
+                            <!-- 4 Touch -->
+                            <div class="flex items-start gap-3 bg-white/[0.07] border border-white/12 rounded-2xl p-3 hover:bg-white/[0.11] transition-colors">
+                                <label class="inline-flex items-center justify-center w-11 h-11 -m-2.5 rounded-xl cursor-pointer shrink-0 hover:bg-white/10 transition-colors">
+                                    <input type="checkbox" aria-label="Mark 4 things you can touch complete" class="grounding-check w-5 h-5 accent-cyan-400 rounded cursor-pointer">
+                                </label>
+                                <div class="flex-1 min-w-0">
+                                    <label for="grounding-input-4" class="flex items-center gap-2 mb-1.5">
+                                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-ocean-teal/75 text-xs font-bold text-white">4</span>
+                                        <span class="text-sm font-medium text-white">Things you can touch</span>
+                                    </label>
+                                    <input id="grounding-input-4" type="text" placeholder="Feet on the floor, fabric of your sleeves, cool desk..." class="grounding-input w-full bg-black/20 border border-white/15 rounded-xl px-3 py-1.5 text-xs sm:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-ocean-aqua/70 transition-colors">
+                                </div>
+                            </div>
+
+                            <!-- 3 Hear -->
+                            <div class="flex items-start gap-3 bg-white/[0.07] border border-white/12 rounded-2xl p-3 hover:bg-white/[0.11] transition-colors">
+                                <label class="inline-flex items-center justify-center w-11 h-11 -m-2.5 rounded-xl cursor-pointer shrink-0 hover:bg-white/10 transition-colors">
+                                    <input type="checkbox" aria-label="Mark 3 things you can hear complete" class="grounding-check w-5 h-5 accent-cyan-400 rounded cursor-pointer">
+                                </label>
+                                <div class="flex-1 min-w-0">
+                                    <label for="grounding-input-3" class="flex items-center gap-2 mb-1.5">
+                                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-ocean-teal/75 text-xs font-bold text-white">3</span>
+                                        <span class="text-sm font-medium text-white">Things you can hear</span>
+                                    </label>
+                                    <input id="grounding-input-3" type="text" placeholder="Distant wind, quiet hum, your own breath..." class="grounding-input w-full bg-black/20 border border-white/15 rounded-xl px-3 py-1.5 text-xs sm:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-ocean-aqua/70 transition-colors">
+                                </div>
+                            </div>
+
+                            <!-- 2 Smell -->
+                            <div class="flex items-start gap-3 bg-white/[0.07] border border-white/12 rounded-2xl p-3 hover:bg-white/[0.11] transition-colors">
+                                <label class="inline-flex items-center justify-center w-11 h-11 -m-2.5 rounded-xl cursor-pointer shrink-0 hover:bg-white/10 transition-colors">
+                                    <input type="checkbox" aria-label="Mark 2 things you can smell complete" class="grounding-check w-5 h-5 accent-cyan-400 rounded cursor-pointer">
+                                </label>
+                                <div class="flex-1 min-w-0">
+                                    <label for="grounding-input-2" class="flex items-center gap-2 mb-1.5">
+                                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-ocean-teal/75 text-xs font-bold text-white">2</span>
+                                        <span class="text-sm font-medium text-white">Things you can smell</span>
+                                    </label>
+                                    <input id="grounding-input-2" type="text" placeholder="Fresh air, tea, clean linen..." class="grounding-input w-full bg-black/20 border border-white/15 rounded-xl px-3 py-1.5 text-xs sm:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-ocean-aqua/70 transition-colors">
+                                </div>
+                            </div>
+
+                            <!-- 1 Taste -->
+                            <div class="flex items-start gap-3 bg-white/[0.07] border border-white/12 rounded-2xl p-3 hover:bg-white/[0.11] transition-colors">
+                                <label class="inline-flex items-center justify-center w-11 h-11 -m-2.5 rounded-xl cursor-pointer shrink-0 hover:bg-white/10 transition-colors">
+                                    <input type="checkbox" aria-label="Mark 1 thing you can taste complete" class="grounding-check w-5 h-5 accent-cyan-400 rounded cursor-pointer">
+                                </label>
+                                <div class="flex-1 min-w-0">
+                                    <label for="grounding-input-1" class="flex items-center gap-2 mb-1.5">
+                                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-ocean-teal/75 text-xs font-bold text-white">1</span>
+                                        <span class="text-sm font-medium text-white">Thing you can taste</span>
+                                    </label>
+                                    <input id="grounding-input-1" type="text" placeholder="Cool water, mint, lingering coffee..." class="grounding-input w-full bg-black/20 border border-white/15 rounded-xl px-3 py-1.5 text-xs sm:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-ocean-aqua/70 transition-colors">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 flex items-center gap-3">
+                            <button
+                                id="grounding-complete-btn"
+                                type="button"
+                                class="flex-1 bg-ocean-teal/85 hover:bg-ocean-teal text-white rounded-xl py-3 px-4 font-semibold text-sm transition-all shadow-glass border border-white/20 hover:scale-[1.01] active:scale-[0.99]"
+                            >
+                                Complete Grounding
+                            </button>
+                            <button
+                                id="grounding-clear-btn"
+                                type="button"
+                                class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-medium text-white/80 hover:text-white transition-colors border border-white/15"
+                            >
+                                Clear
+                            </button>
+                        </div>
+                        <p id="grounding-feedback" class="text-center text-xs text-ocean-light/90 mt-3 h-4 opacity-0 transition-opacity duration-500">
+                            You are grounded in the present moment.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 2. Release -->
+                <section id="tab-release" class="tab-panel hidden-panel w-full">
+                    <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-glass shadow-glow w-full text-center">
+                        <h2 class="text-xl sm:text-2xl font-semibold text-white">Release Your Worries</h2>
+                        <p class="text-xs sm:text-sm text-ocean-light/80 mt-1.5 mb-6 max-w-md mx-auto">
+                            Write down whatever is weighing on your mind, then breathe deeply as you watch your worries fade into the screen. Nothing typed here is ever stored.
+                        </p>
+
+                        <div id="worry-wrapper" class="w-full mb-5">
+                            <textarea
+                                id="worry-input"
+                                rows="5"
+                                aria-describedby="worry-input-error"
+                                placeholder="What would you like to let go of today?"
+                                class="w-full bg-black/20 border border-white/18 rounded-2xl p-4 text-sm sm:text-base text-white placeholder:text-white/45 focus:outline-none focus:border-ocean-aqua/70 focus:bg-black/25 transition-all resize-none"
+                            ></textarea>
+                            <p id="worry-input-error" class="hidden text-center text-[11px] text-amber-200/95 mt-1.5" role="alert">
+                                Please write down a worry or thought before letting it go.
+                            </p>
+                        </div>
+
+                        <button
+                            id="release-btn"
+                            type="button"
+                            class="w-full bg-ocean-teal/85 hover:bg-ocean-teal text-white rounded-xl py-3.5 px-5 font-semibold text-sm transition-all shadow-glass border border-white/20 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                            <span>Let It Go</span>
+                        </button>
+                        <p id="release-feedback" class="text-xs text-ocean-light/90 mt-3.5 h-4 opacity-0 transition-opacity duration-500">
+                            Released. Take a slow, gentle breath.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 3. Appreciation -->
+                <section id="tab-appreciation" class="tab-panel hidden-panel w-full">
+                    <div class="glass-panel rounded-3xl p-6 sm:p-7 shadow-glass shadow-glow w-full">
+                        <div class="text-center mb-5">
+                            <h2 class="text-xl sm:text-2xl font-semibold text-white">Appreciation Journal</h2>
+                            <p class="text-xs sm:text-sm text-ocean-light/80 mt-1">
+                                Pause to notice something you appreciate today and why it matters to you.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <textarea
+                                    id="appreciation-input"
+                                    rows="3"
+                                    aria-describedby="appreciation-input-error"
+                                    placeholder="Today, I appreciate..."
+                                    class="w-full bg-black/20 border border-white/18 rounded-2xl p-3.5 text-sm sm:text-base text-white placeholder:text-white/45 focus:outline-none focus:border-ocean-aqua/70 focus:bg-black/25 transition-all resize-none"
+                                ></textarea>
+                                <p id="appreciation-input-error" class="hidden text-center text-[11px] text-amber-200/95 mt-1.5" role="alert">
+                                    Please write something you appreciate before saving.
+                                </p>
+                            </div>
+
+                            <button
+                                id="save-appreciation-btn"
+                                type="button"
+                                class="w-full bg-ocean-teal/85 hover:bg-ocean-teal text-white rounded-xl py-3 px-4 font-semibold text-sm transition-all shadow-glass border border-white/20 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Save Appreciation</span>
+                            </button>
+                            <p id="appreciation-feedback" class="text-center text-xs text-ocean-light/90 h-4 opacity-0 transition-opacity duration-500">
+                                Saved privately on this device.
+                            </p>
+                        </div>
+
+                        <!-- Recent Appreciations List -->
+                        <div class="mt-5 pt-5 border-t border-white/12">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-xs font-semibold uppercase tracking-wider text-ocean-light/80">Recent Appreciations</h3>
+                                <span id="appreciation-count" class="text-xs font-medium text-ocean-light/85 tabular-nums" aria-live="polite">0 entries</span>
+                            </div>
+                            <p id="appreciation-delete-hint" class="hidden text-[11px] text-ocean-light/60 mb-3">Click <span class="text-white/80 font-semibold">&times;</span> on any entry to delete it.</p>
+                            <div id="appreciation-list" class="space-y-2.5 max-h-56 overflow-y-auto ocean-scroll pr-1">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Social Media Break -->
+                <section id="tab-digital-break" class="tab-panel hidden-panel w-full">
+                    <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-glass shadow-glow w-full text-center">
+                        <h2 class="text-xl sm:text-2xl font-semibold text-white">Mindful Social Media Break</h2>
+                        <p class="text-xs sm:text-sm text-ocean-light/80 mt-1.5 mb-6 max-w-md mx-auto">
+                            Step away from notifications and feeds. Set your screen-free interval, rest your eyes, and reconnect with your surroundings.
+                        </p>
+
+                        <!-- Presets -->
+                        <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+                            <button type="button" data-mins="30" class="break-preset px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/20 text-white border border-white/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed">30 min</button>
+                            <button type="button" data-mins="60" class="break-preset px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white/75 hover:bg-white/15 border border-white/15 transition-all disabled:opacity-50 disabled:cursor-not-allowed">1 hr</button>
+                            <button type="button" data-mins="360" class="break-preset px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white/75 hover:bg-white/15 border border-white/15 transition-all disabled:opacity-50 disabled:cursor-not-allowed">6 hr</button>
+                            <button type="button" data-mins="720" class="break-preset px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white/75 hover:bg-white/15 border border-white/15 transition-all disabled:opacity-50 disabled:cursor-not-allowed">12 hr</button>
+                        </div>
+                        <p id="break-preset-lock-note" class="hidden text-[11px] text-ocean-light/65 -mt-4 mb-5">
+                            Break in progress &mdash; tap Reset to change duration.
+                        </p>
+
+                        <!-- Circular Progress Ring & Countdown -->
+                        <div class="relative inline-flex items-center justify-center mb-6">
+                            <svg class="w-48 h-48 -rotate-90" viewBox="0 0 180 180" aria-hidden="true">
+                                <circle
+                                    cx="90"
+                                    cy="90"
+                                    r="78"
+                                    fill="none"
+                                    stroke="rgba(255, 255, 255, 0.12)"
+                                    stroke-width="8"
+                                />
+                                <circle
+                                    id="break-progress-ring"
+                                    cx="90"
+                                    cy="90"
+                                    r="78"
+                                    fill="none"
+                                    stroke="url(#breakRingGrad)"
+                                    stroke-width="8"
+                                    stroke-linecap="round"
+                                    stroke-dasharray="490.09"
+                                    stroke-dashoffset="0"
+                                    class="transition-all duration-700 ease-linear"
+                                />
+                                <defs>
+                                    <linearGradient id="breakRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#a5f3fc" />
+                                        <stop offset="100%" stop-color="#14b8a6" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span id="break-timer-display" class="text-4xl font-bold tracking-wider text-white tabular-nums">30:00</span>
+                                <span id="break-timer-state" class="text-[11px] uppercase tracking-[0.18em] text-ocean-light/70 mt-1">Ready</span>
+                            </div>
+                        </div>
+
+                        <!-- Timer Controls -->
+                        <div class="flex items-center justify-center gap-3 mb-5">
+                            <button
+                                id="break-toggle-btn"
+                                type="button"
+                                class="px-6 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-semibold border border-white/25 transition-all"
+                            >
+                                Start
+                            </button>
+                            <button
+                                id="break-reset-btn"
+                                type="button"
+                                class="px-5 py-2.5 rounded-xl bg-black/20 hover:bg-black/30 text-white/80 hover:text-white text-sm font-medium border border-white/15 transition-all"
+                            >
+                                Reset
+                            </button>
+                        </div>
+
+                        <p id="break-feedback" class="text-xs text-ocean-light/90 mt-3 h-4 opacity-0 transition-opacity duration-500">
+                            Social media break complete. Welcome back refreshed.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 5. Optimism (Kubzansky et al. & Seligman, 2020) -->
+                <section id="tab-optimism" class="tab-panel hidden-panel w-full">
+                    <div class="glass-panel rounded-3xl p-5 sm:p-7 shadow-glass shadow-glow w-full">
+                        <div class="text-center mb-5">
+                            <h2 class="text-xl sm:text-2xl font-semibold text-white">Cultivate Optimism</h2>
+                            <p class="text-xs sm:text-sm text-ocean-light/85 mt-1.5 max-w-md mx-auto leading-relaxed">
+                                Cultivate positive future expectations as a modifiable health asset that buffers daily stress.
+                            </p>
+                        </div>
+
+                        <!-- 3-Step Guided Reflection -->
+                        <div class="space-y-3.5">
+                            <!-- Step 1 -->
+                            <div class="bg-white/[0.06] border border-white/12 rounded-2xl p-3.5">
+                                <label for="optimism-stressor" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white mb-1.5">
+                                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-ocean-teal/80 text-[11px] font-bold text-white shrink-0">1</span>
+                                    <span>Current Stressor or Uncertainty</span>
+                                    <span class="text-[11px] font-normal text-ocean-aqua/85 ml-auto">Required</span>
+                                </label>
+                                <textarea
+                                    id="optimism-stressor"
+                                    rows="2"
+                                    required
+                                    aria-describedby="optimism-stressor-error"
+                                    placeholder="What challenge or uncertainty is on your mind today?"
+                                    class="w-full bg-black/20 border border-white/15 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-ocean-aqua/70 focus:bg-black/25 transition-all resize-none"
+                                ></textarea>
+                                <p id="optimism-stressor-error" class="hidden text-[11px] text-amber-200/95 mt-1.5" role="alert">
+                                    Please share a current stressor or uncertainty in Step 1 before saving.
+                                </p>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="bg-white/[0.06] border border-white/12 rounded-2xl p-3.5">
+                                <label for="optimism-expectation" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white mb-1.5">
+                                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-ocean-teal/80 text-[11px] font-bold text-white shrink-0">2</span>
+                                    <span>Positive Future Expectation</span>
+                                    <span class="text-[11px] font-normal text-ocean-aqua/85 ml-auto">Required</span>
+                                </label>
+                                <textarea
+                                    id="optimism-expectation"
+                                    rows="2"
+                                    required
+                                    aria-describedby="optimism-expectation-error"
+                                    placeholder="What is a realistic good outcome that could unfold, or something positive you expect ahead?"
+                                    class="w-full bg-black/20 border border-white/15 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-ocean-aqua/70 focus:bg-black/25 transition-all resize-none"
+                                ></textarea>
+                                <p id="optimism-expectation-error" class="hidden text-[11px] text-amber-200/95 mt-1.5" role="alert">
+                                    Please share a positive future expectation in Step 2 before saving.
+                                </p>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="bg-white/[0.06] border border-white/12 rounded-2xl p-3.5">
+                                <label for="optimism-action" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white mb-1.5">
+                                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-ocean-teal/80 text-[11px] font-bold text-white shrink-0">3</span>
+                                    <span>Let's Act On It!</span>
+                                    <span class="text-[11px] font-normal text-ocean-aqua/85 ml-auto">Required</span>
+                                </label>
+                                <textarea
+                                    id="optimism-action"
+                                    rows="2"
+                                    required
+                                    aria-describedby="optimism-action-error"
+                                    placeholder="What one small, constructive action or healthy habit can you take to support that outcome?"
+                                    class="w-full bg-black/20 border border-white/15 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-ocean-aqua/70 focus:bg-black/25 transition-all resize-none"
+                                ></textarea>
+                                <p id="optimism-action-error" class="hidden text-[11px] text-amber-200/95 mt-1.5" role="alert">
+                                    Please share an action step in Step 3 before saving.
+                                </p>
+                            </div>
+
+                            <button
+                                id="cultivate-optimism-btn"
+                                type="button"
+                                class="w-full bg-ocean-teal/85 hover:bg-ocean-teal text-white rounded-xl py-3.5 px-5 font-semibold text-sm transition-all shadow-glass border border-white/20 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
+                            >
+                                <svg class="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                </svg>
+                                <span>Cultivate Optimism</span>
+                            </button>
+
+                            <!-- Gentle Glowing Affirmation -->
+                            <div
+                                id="optimism-feedback"
+                                class="opacity-0 max-h-0 overflow-hidden transition-all duration-500 rounded-2xl bg-ocean-aqua/15 border border-ocean-aqua/35 px-4 text-center text-xs sm:text-sm text-ocean-light"
+                                style="box-shadow: 0 0 20px rgba(81, 196, 211, 0.22);"
+                            >
+                                Bright horizon saved. Holding steady, constructive expectations strengthens your resilience.
+                            </div>
+                        </div>
+
+                        <!-- Saved "Bright Horizons" Entries (Collapsible) -->
+                        <div class="mt-5 pt-5 border-t border-white/12">
+                            <button
+                                id="toggle-horizons-btn"
+                                type="button"
+                                class="w-full flex items-center justify-between text-left group py-1"
+                                aria-expanded="true"
+                                aria-controls="optimism-horizons-body"
+                            >
+                                <span class="flex items-center gap-2">
+                                    <h3 class="text-xs font-semibold uppercase tracking-wider text-ocean-light/85 group-hover:text-white transition-colors">Bright Horizons</h3>
+                                    <span id="optimism-count" class="text-xs text-white/55">0 entries</span>
+                                </span>
+                                <svg id="horizons-chevron" class="w-4 h-4 text-white/60 group-hover:text-white transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div id="optimism-horizons-body">
+                                <p id="optimism-delete-hint" class="hidden text-[11px] text-ocean-light/60 mt-1">Click <span class="text-white/80 font-semibold">&times;</span> on any entry to delete it.</p>
+                                <div id="optimism-list" class="mt-3 space-y-2.5 max-h-60 overflow-y-auto ocean-scroll pr-1">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Concise Evidence Note -->
+                        <div class="mt-5 pt-4 border-t border-white/10 text-[11px] sm:text-xs text-ocean-light/70 leading-relaxed flex items-start gap-2">
+                            <svg class="w-4 h-4 text-ocean-aqua/80 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <p>
+                                Grounded in <strong class="text-ocean-light/90 font-medium">Kubzansky et al. &amp; Seligman (2020)</strong> (<em class="italic">Epidemiology and Psychiatric Sciences</em>): optimism is a modifiable health asset linked to lower stress reactivity and long-term cardiovascular resilience.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. Do Nice -->
+                <section id="tab-do-nice" class="tab-panel hidden-panel w-full">
+                    <div class="glass-panel rounded-3xl p-5 sm:p-7 shadow-glass shadow-glow w-full">
+                        <div class="text-center mb-5">
+                            <h2 class="text-xl sm:text-2xl font-semibold text-white">Do Nice</h2>
+                            <p class="text-xs sm:text-sm text-ocean-light/85 mt-1.5 max-w-md mx-auto leading-relaxed">
+                                Choose one or more small acts of kindness for yourself or someone else today.
+                            </p>
+                        </div>
+
+                        <!-- 7 Nice Acts Checklist -->
+                        <div id="do-nice-checklist" class="space-y-2.5">
+                            <label class="do-nice-item flex items-start gap-3 bg-white/[0.07] border border-white/12 rounded-2xl p-3.5 cursor-pointer hover:bg-white/[0.11] transition-all">
+                                <input type="checkbox" value="Nature walk" class="do-nice-check mt-0.5 w-4 h-4 accent-cyan-400 rounded cursor-pointer shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <span class="block text-sm font-medium text-white">Nature walk</span>
+                                    <span class="block text-xs text-ocean-light/70 mt-0.5">Step outside, breathe fresh air, and notice the natural world around you.</span>
+                                </div>
+                            </label>
+
+                            <label class="do-nice-item flex items-start gap-3 bg-white/[0.07] border border-white/12 rounded-2xl p-3.5 cursor-pointer hover:bg-white/[0.11] transition-all">
+                                <input type="checkbox" value="Sleep more" class="do-nice-check mt-0.5 w-4 h-4 accent-cyan-400 rounded cursor-pointer shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <span class="block text-sm font-medium text-white">Sleep more</span>
+                                    <span class="block text-xs text-ocean-light/70 mt-0.5">Give your body extra rest with an earlier bedtime or a restorative nap.</span>
+                                </div>
+                            </label>
+
+                            <label class="do-nice-item flex items-start gap-3 bg-white/[0.07] border border-white/12 rounded-2xl p-3.5 cursor-pointer hover:bg-white/[0.11] transition-all">
+                                <input type="checkbox" value="Give yourself time wealth" class="do-nice-check mt-0.5 w-4 h-4 accent-cyan-400 rounded cursor-pointer shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <span class="block text-sm font-medium text-white">Give yourself time wealth</span>
+                                    <span class="block text-xs text-ocean-light/70 mt-0.5">Protect an unhurried, unscheduled pocket of time that belongs purely to you.</span>
+                                </div>
+                            </label>
+
+                            <label class="do-nice-item flex items-start gap-3 bg-white/[0.07] border border-white/12 rounded-2xl p-3.5 cursor-pointer hover:bg-white/[0.11] transition-all">
+                                <input type="checkbox" value="Donate" class="do-nice-check mt-0.5 w-4 h-4 accent-cyan-400 rounded cursor-pointer shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <span class="block text-sm font-medium text-white">Donate</span>
+                                    <span class="block text-xs text-ocean-light/70 mt-0.5">Share funds, useful items, or support with a cause or someone in need.</span>
+                                </div>
+                            </label>
+
+                            <label class="do-nice-item flex items-start gap-3 bg-white/[0.07] border border-white/12 rounded-2xl p-3.5 cursor-pointer hover:bg-white/[0.11] transition-all">
+                                <input type="checkbox" value="Receive a compliment today" class="do-nice-check mt-0.5 w-4 h-4 accent-cyan-400 rounded cursor-pointer shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <span class="block text-sm font-medium text-white">Receive a compliment today</span>
+                                    <span class="block text-xs text-ocean-light/70 mt-0.5">Let kind words land warmly—accept a compliment without brushing it away.</span>
+                                </div>
+                            </label>
+
+                            <label class="do-nice-item flex items-start gap-3 bg-white/[0.07] border border-white/12 rounded-2xl p-3.5 cursor-pointer hover:bg-white/[0.11] transition-all">
+                                <input type="checkbox" value="Chat up someone you usually wouldn't" class="do-nice-check mt-0.5 w-4 h-4 accent-cyan-400 rounded cursor-pointer shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <span class="block text-sm font-medium text-white">Chat up someone you usually wouldn&rsquo;t</span>
+                                    <span class="block text-xs text-ocean-light/70 mt-0.5">Spark a friendly, genuine moment of connection with a new face or acquaintance.</span>
+                                </div>
+                            </label>
+
+                            <label class="do-nice-item flex items-start gap-3 bg-white/[0.07] border border-white/12 rounded-2xl p-3.5 cursor-pointer hover:bg-white/[0.11] transition-all">
+                                <input type="checkbox" value="Exercise for 30 minutes" class="do-nice-check mt-0.5 w-4 h-4 accent-cyan-400 rounded cursor-pointer shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <span class="block text-sm font-medium text-white">Exercise for 30 minutes</span>
+                                    <span class="block text-xs text-ocean-light/70 mt-0.5">Move your body for half an hour in a way that feels energizing and kind.</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Optional Reflection Note -->
+                        <div class="mt-4">
+                            <input
+                                id="do-nice-note"
+                                type="text"
+                                placeholder="Optional note about how it felt..."
+                                class="w-full bg-black/20 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-ocean-aqua/70 focus:bg-black/25 transition-all"
+                            >
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                            <button
+                                id="do-nice-complete-btn"
+                                type="button"
+                                class="flex-1 bg-ocean-teal/85 hover:bg-ocean-teal text-white rounded-xl py-3 px-4 font-semibold text-sm transition-all shadow-glass border border-white/20 hover:scale-[1.01] active:scale-[0.99]"
+                            >
+                                Complete Do Nice
+                            </button>
+                            <button
+                                id="do-nice-pick-btn"
+                                type="button"
+                                class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-xs sm:text-sm font-medium text-ocean-light hover:text-white transition-colors border border-white/15"
+                                title="Pick a random nice act for today"
+                            >
+                                Pick For Me
+                            </button>
+                        </div>
+
+                        <p id="do-nice-feedback" class="text-center text-xs text-ocean-light/90 mt-3 min-h-[1rem] opacity-0 transition-opacity duration-500">
+                            Lovely choice. Small acts of kindness ripple outward.
+                        </p>
+
+                        <!-- Recent Nice Acts Log -->
+                        <div class="mt-5 pt-5 border-t border-white/12">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-xs font-semibold uppercase tracking-wider text-ocean-light/85">Recent Nice Acts</h3>
+                                <span id="do-nice-count" class="text-xs text-white/55">0 entries</span>
+                            </div>
+                            <p id="do-nice-delete-hint" class="hidden text-[11px] text-ocean-light/60 mb-3">Click <span class="text-white/80 font-semibold">&times;</span> on any entry to delete it.</p>
+                            <div id="do-nice-list" class="space-y-2.5 max-h-56 overflow-y-auto ocean-scroll pr-1">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. Life Colors (7-to-1 Color Countdown & 1-to-10 Gentle Return) -->
+                <section id="tab-life-colors" class="tab-panel hidden-panel w-full">
+                    <div class="glass-panel rounded-3xl p-5 sm:p-8 shadow-glass shadow-glow w-full text-center">
+                        <div class="mb-5">
+                            <h2 class="text-xl sm:text-2xl font-semibold text-white">Life Colors</h2>
+                            <p class="text-xs sm:text-sm text-ocean-light/85 mt-1.5 max-w-md mx-auto leading-relaxed">
+                                Count down from 7 to 1 through the colors of life to enter stillness, then count from 1 to 10 to gently return.
+                            </p>
+                        </div>
+
+                        <!-- Phase Pill -->
+                        <div class="mb-5">
+                            <span id="lc-phase-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.16em] bg-white/12 text-ocean-light border border-white/20">
+                                Color Descent &bull; 7 to 1
+                            </span>
+                        </div>
+
+                        <!-- Luminous Color Meditative Orb -->
+                        <div class="flex flex-col items-center justify-center my-4">
+                            <div
+                                id="lc-orb"
+                                class="lc-orb-shift w-44 h-44 sm:w-52 sm:h-52 rounded-full flex flex-col items-center justify-center border-2 select-none px-4"
+                            >
+                                <div id="lc-orb-text" class="lc-text-fade flex flex-col items-center justify-center">
+                                    <span id="lc-number" class="text-5xl sm:text-6xl font-bold tracking-tight text-white drop-shadow-md tabular-nums">7</span>
+                                    <span id="lc-color-name" class="text-sm sm:text-base font-semibold text-white/95 mt-1">Red</span>
+                                    <span id="lc-color-cue" class="text-[11px] sm:text-xs text-white/85 mt-0.5 leading-snug">like cherries</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gentle Prompt Text -->
+                        <p id="lc-guidance-text" class="lc-text-fade text-xs sm:text-sm text-ocean-light/90 max-w-sm mx-auto min-h-[2.5rem] flex items-center justify-center leading-relaxed mt-3 mb-5">
+                            Breathe in slowly and picture rich, vibrant red like cherries.
+                        </p>
+
+                        <!-- 7-to-1 Color Spectrum Progress Strip -->
+                        <div id="lc-spectrum-strip" class="flex items-center justify-center gap-2 sm:gap-2.5 mb-5" aria-label="Color countdown progress">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- 1-to-10 Gentle Return Progress Strip (Shown during Return Phase) -->
+                        <div id="lc-return-strip" class="hidden flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-5" aria-label="Return count progress">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="flex flex-wrap items-center justify-center gap-2.5">
+                            <button
+                                id="lc-next-btn"
+                                type="button"
+                                class="flex-1 min-w-[170px] bg-ocean-teal/85 hover:bg-ocean-teal text-white rounded-xl py-3 px-5 font-semibold text-sm transition-all shadow-glass border border-white/20 hover:scale-[1.01] active:scale-[0.99]"
+                            >
+                                Next Color (6 &bull; Orange)
+                            </button>
+                            <button
+                                id="lc-auto-btn"
+                                type="button"
+                                class="px-4 py-3 rounded-xl bg-white/12 hover:bg-white/20 text-xs sm:text-sm font-semibold text-ocean-light hover:text-white transition-all border border-white/15"
+                            >
+                                Auto-Guide
+                            </button>
+                            <button
+                                id="lc-reset-btn"
+                                type="button"
+                                class="px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 text-xs sm:text-sm font-medium text-white/80 hover:text-white transition-colors border border-white/15"
+                            >
+                                Reset
+                            </button>
+                        </div>
+
+                        <p id="lc-feedback" class="text-xs text-ocean-light/90 mt-3.5 min-h-[1rem] opacity-0 transition-opacity duration-500">
+                            Welcome back. You moved through all seven colors and returned refreshed.
+                        </p>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="w-full py-6 mt-auto flex items-center justify-center text-xs text-ocean-light/70 border-t border-white/10">
+            <div class="inline-flex items-center gap-2 bg-black/20 px-3.5 py-1.5 rounded-full border border-white/12">
+                <svg class="w-3.5 h-3.5 text-ocean-aqua" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+                <span>100% Private &bull; Stored locally on your device</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Lotus Journey Modal (End-User Only — No Debug/Lab Controls) -->
+    <div id="lotus-journey-modal" class="fixed inset-0 bg-ocean-abyss/80 backdrop-blur-md z-50 hidden flex items-center justify-center opacity-0 transition-opacity duration-300 p-3 sm:p-5 overscroll-contain" role="dialog" aria-modal="true" aria-labelledby="journey-modal-title">
+        <div id="lotus-journey-content" class="glass-panel w-full max-w-2xl p-5 sm:p-7 rounded-3xl shadow-glass relative transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto ocean-scroll overscroll-contain">
+            <button id="close-journey-btn" type="button" class="absolute top-4 right-4 p-2 rounded-full text-white/65 hover:text-white hover:bg-white/10 transition-colors" aria-label="Close Lotus Journey">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div class="text-center mb-5">
+                <h2 id="journey-modal-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Lotus Journey</h2>
+                <p class="text-xs sm:text-sm text-ocean-light/80 mt-1">
+                    +1 petal per active day &bull; -1 petal per missed day &bull; 21 petals = 1 complete Lotus = 1 Tier &bull; Pause anytime for 27+ hour breaks
+                </p>
+            </div>
+
+            <!-- Active Tier Showcase & Progress Bar -->
+            <div id="journey-showcase" class="bg-black/25 border border-white/15 rounded-2xl p-5 mb-4 flex flex-col sm:flex-row items-center gap-5">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Away / Pause Mode Control Panel -->
+            <div id="journey-pause-panel" class="mb-6">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- All 18 Gemstone & Mineral Tiers -->
+            <div>
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-ocean-light/85">Gemstone &amp; Mineral Collection</h3>
+                    <span id="journey-unlocked-count" class="text-xs text-white/70 font-medium">1 / 18 Unlocked</span>
+                </div>
+                <div id="journey-tiers-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- References & Sources Modal -->
+    <div id="references-modal" class="fixed inset-0 bg-ocean-abyss/80 backdrop-blur-md z-50 hidden flex items-center justify-center opacity-0 transition-opacity duration-300 p-4 overscroll-contain" role="dialog" aria-modal="true" aria-labelledby="references-modal-title">
+        <div id="references-content" class="glass-panel w-full max-w-lg p-6 sm:p-8 rounded-3xl shadow-glass relative transform scale-95 transition-transform duration-300 max-h-[88vh] overflow-y-auto ocean-scroll overscroll-contain">
+            <button id="close-references-btn" type="button" class="absolute top-4 right-4 p-2 rounded-full text-white/65 hover:text-white hover:bg-white/10 transition-colors" aria-label="Close References">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <h2 id="references-modal-title" class="text-2xl font-bold text-white text-center mb-5">References &amp; Sources</h2>
+
+            <div class="space-y-5 text-sm text-ocean-light/90 leading-relaxed">
+                <div>
+                    <h3 class="text-white font-semibold text-base mb-2">Evidence-Based Foundations</h3>
+                    <ol class="space-y-3.5 list-decimal pl-5">
+                        <li>
+                            <strong class="text-white font-medium">Optimism Activity:</strong>
+                            Kubzansky, L. D., Boehm, J. K., Allen, A. R., Vie, L. L., Ho, T. E., Trudel-Fitzgerald, C., Koga, H. K., Scheier, L. M., &amp; Seligman, M. E. P. (2020). &ldquo;Optimism and risk of incident hypertension: A target for primordial prevention.&rdquo;
+                            <em class="italic">Epidemiology and Psychiatric Sciences</em>, 29, e157, 1&ndash;9.
+                            DOI:
+                            <a
+                                href="https://doi.org/10.1017/S2045796020000621"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-ocean-aqua hover:text-white underline underline-offset-2 break-all transition-colors"
+                            >https://doi.org/10.1017/S2045796020000621</a>
+                            <span class="text-ocean-light/70 text-xs">(Open Access, CC BY 4.0)</span>
+                        </li>
+                        <li>
+                            <strong class="text-white font-medium">Resilience &amp; Perceived Control:</strong>
+                            Baratta, M. V., Seligman, M. E. P., &amp; Maier, S. F. (2023). &ldquo;From helplessness to controllability: toward a neuroscience of resilience.&rdquo;
+                            <a
+                                href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10205144/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-ocean-aqua hover:text-white underline underline-offset-2 break-all transition-colors"
+                            >PMC10205144</a>
+                            <span class="text-ocean-light/70 text-xs">(Open Access, CC BY)</span>
+                        </li>
+                        <li>
+                            <strong class="text-white font-medium">Grounding &amp; Mental Wellness (2025):</strong>
+                            Open-access study (2025). &ldquo;Mindfulness and relaxation response: a strategy to mitigate burnout and enhance well-being in radiologists.&rdquo;
+                            DOI:
+                            <a
+                                href="https://doi.org/10.1186/s43055-025-01571-5"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-ocean-aqua hover:text-white underline underline-offset-2 break-all transition-colors"
+                            >https://doi.org/10.1186/s43055-025-01571-5</a>
+                            <span class="text-ocean-light/70 text-xs">(Open Access, CC BY)</span>
+                        </li>
+                        <li>
+                            <strong class="text-white font-medium">Grounding &amp; Anxiety Reduction:</strong>
+                            Imran, N. (2020). &ldquo;Combat against Stress, Anxiety and Panic Attacks: 5-4-3-2-1 Coping Technique.&rdquo;
+                            <em class="italic">Journal of Traumatic Stress Disorders &amp; Treatment</em>, 9(4).
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="bg-black/20 border border-white/12 rounded-2xl p-4 text-xs text-ocean-light/85">
+                    <strong class="text-white font-semibold block mb-1">Your Privacy Matters</strong>
+                    Ocean Serenity runs entirely on your device. All journal entries, optimism reflections, preferences, and Lotus progression stay 100% local in your browser&rsquo;s storage and are never transmitted to any server.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notifications Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-xs sm:max-w-sm" aria-live="polite"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // =========================================================================
+            // 1. CONFIGURATION, STORAGE KEYS & 18 GEMSTONE LOTUS TIERS
+            // =========================================================================
+            const PETALS_PER_LOTUS = 21;
+            const LOTUSES_PER_TIER = 1;
+
+            const STORAGE_KEYS = {
+                PETALS: 'ocean_total_petals',
+                LAST_DATE: 'ocean_last_completed_date',
+                STREAK_ANCHOR: 'ocean_streak_anchor_date',
+                IS_PAUSED: 'ocean_is_paused',
+                PAUSED_AT: 'ocean_paused_at',
+                LAST_TAB: 'ocean_last_active_tab',
+                ACTIVITY_STREAK: 'ocean_activity_streak_v1',
+                APPRECIATIONS: 'ocean_appreciations_v1',
+                OPTIMISM: 'ocean_optimism_entries_v1',
+                DO_NICE: 'ocean_do_nice_entries_v1',
+                DIGITAL_BREAK: 'ocean_digital_break_v1'
+            };
+
+            const LOTUS_TIERS = [
+                { name: 'Classic Lotus',      unlockLotuses: 0,  outer: ['#f472b6', '#be185d'], inner: ['#fbcfe8', '#ec4899'], center: '#fef08a', glow: 'rgba(244, 114, 182, 0.38)', border: 'rgba(244, 114, 182, 0.45)' },
+                { name: 'Rose Quartz Lotus',  unlockLotuses: 1,  outer: ['#fda4af', '#e11d48'], inner: ['#ffe4e6', '#fb7185'], center: '#fef9c3', glow: 'rgba(251, 113, 133, 0.40)', border: 'rgba(253, 164, 175, 0.50)' },
+                { name: 'Amethyst Lotus',     unlockLotuses: 2,  outer: ['#c084fc', '#6b21a8'], inner: ['#f3e8ff', '#a855f7'], center: '#fde047', glow: 'rgba(192, 132, 252, 0.42)', border: 'rgba(192, 132, 252, 0.50)' },
+                { name: 'Aquamarine Lotus',   unlockLotuses: 3,  outer: ['#67e8f9', '#0e7490'], inner: ['#cffafe', '#22d3ee'], center: '#fef08a', glow: 'rgba(103, 232, 249, 0.42)', border: 'rgba(103, 232, 249, 0.50)' },
+                { name: 'Jade Lotus',         unlockLotuses: 4,  outer: ['#6ee7b7', '#047857'], inner: ['#d1fae5', '#10b981'], center: '#fde68a', glow: 'rgba(52, 211, 153, 0.42)',  border: 'rgba(110, 231, 183, 0.50)' },
+                { name: 'Citrine Lotus',      unlockLotuses: 5,  outer: ['#fcd34d', '#b45309'], inner: ['#fef3c7', '#f59e0b'], center: '#fffbeb', glow: 'rgba(251, 191, 36, 0.42)',  border: 'rgba(252, 211, 77, 0.52)' },
+                { name: 'Pearl Lotus',        unlockLotuses: 6,  outer: ['#f8fafc', '#94a3b8'], inner: ['#ffffff', '#cbd5e1'], center: '#fef08a', glow: 'rgba(226, 232, 240, 0.44)', border: 'rgba(241, 245, 249, 0.55)' },
+                { name: 'Seashell Lotus',     unlockLotuses: 7,  outer: ['#fde8d7', '#d4a38a'], inner: ['#fff7ed', '#f5c7b8'], center: '#fef3c7', glow: 'rgba(253, 232, 215, 0.44)', border: 'rgba(245, 199, 184, 0.55)' },
+                { name: 'Amber Lotus',        unlockLotuses: 8,  outer: ['#fb923c', '#9a3412'], inner: ['#fef3c7', '#f59e0b'], center: '#fef08a', glow: 'rgba(245, 158, 11, 0.44)',  border: 'rgba(251, 191, 36, 0.55)' },
+                { name: 'Obsidian Lotus',     unlockLotuses: 9,  outer: ['#475569', '#0f172a'], inner: ['#94a3b8', '#1e293b'], center: '#e2e8f0', glow: 'rgba(148, 163, 184, 0.42)', border: 'rgba(148, 163, 184, 0.55)' },
+                { name: 'Peridot Lotus',      unlockLotuses: 10, outer: ['#bef264', '#4d7c0f'], inner: ['#ecfccb', '#84cc16'], center: '#fef9c3', glow: 'rgba(163, 230, 53, 0.42)',  border: 'rgba(190, 242, 100, 0.52)' },
+                { name: 'Opal Lotus',         unlockLotuses: 11, outer: ['#a5f3fc', '#c084fc'], inner: ['#fdf2f8', '#67e8f9'], center: '#fef08a', glow: 'rgba(165, 243, 252, 0.46)', border: 'rgba(216, 180, 254, 0.58)' },
+                { name: 'Sapphire Lotus',     unlockLotuses: 12, outer: ['#60a5fa', '#1e3a8a'], inner: ['#dbeafe', '#2563eb'], center: '#fef08a', glow: 'rgba(59, 130, 246, 0.45)',  border: 'rgba(96, 165, 250, 0.55)' },
+                { name: 'Emerald Lotus',      unlockLotuses: 13, outer: ['#34d399', '#064e3b'], inner: ['#a7f3d0', '#059669'], center: '#fde047', glow: 'rgba(16, 185, 129, 0.45)',  border: 'rgba(52, 211, 153, 0.55)' },
+                { name: 'Ruby Lotus',         unlockLotuses: 14, outer: ['#fb7185', '#881337'], inner: ['#ffe4e6', '#e11d48'], center: '#fef08a', glow: 'rgba(244, 63, 94, 0.46)',   border: 'rgba(251, 113, 133, 0.56)' },
+                { name: 'Agate Lotus',        unlockLotuses: 15, outer: ['#93c5fd', '#475569'], inner: ['#f8fafc', '#60a5fa'], center: '#fde68a', glow: 'rgba(147, 197, 253, 0.48)', border: 'rgba(191, 219, 254, 0.62)' },
+                { name: 'Jasper Lotus',       unlockLotuses: 16, outer: ['#ea580c', '#7c2d12'], inner: ['#fed7aa', '#c2410c'], center: '#fef08a', glow: 'rgba(234, 88, 12, 0.46)',   border: 'rgba(251, 146, 60, 0.58)' },
+                { name: 'Turquoise Lotus',    unlockLotuses: 17, outer: ['#5eead4', '#0f766e'], inner: ['#ccfbf1', '#14b8a6'], center: '#fef08a', glow: 'rgba(45, 212, 191, 0.52)',  border: 'rgba(94, 234, 212, 0.65)' }
+            ];
+
+            // =========================================================================
+            // 2. HELPERS: HTML ESCAPING, DYNAMIC LOTUS SVG & AMBIENT BUBBLES
+            // =========================================================================
+            let svgUid = 0;
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function createLotusSVG(tier, sizeClass = 'w-8 h-8', isSinglePetal = false) {
+                const uid = ++svgUid;
+                const outerGrad = `lotusOuter_${uid}`;
+                const innerGrad = `lotusInner_${uid}`;
+
+                if (isSinglePetal) {
+                    return `
+                        <svg class="${sizeClass} shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="${innerGrad}" x1="50%" y1="0%" x2="50%" y2="100%">
+                                    <stop offset="0%" stop-color="${tier.inner[0]}" />
+                                    <stop offset="100%" stop-color="${tier.outer[1]}" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M32 6C20 19 16 36 22 49C25.5 55.5 29.5 58 32 58C34.5 58 38.5 55.5 42 49C48 36 44 19 32 6Z" fill="url(#${innerGrad})" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+                            <path d="M32 14C28 25 27.5 39 32 53" stroke="rgba(255,255,255,0.38)" stroke-width="1.4" stroke-linecap="round"/>
+                        </svg>
+                    `;
+                }
+
+                return `
+                    <svg class="${sizeClass} shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="${outerGrad}" x1="50%" y1="0%" x2="50%" y2="100%">
+                                <stop offset="0%" stop-color="${tier.outer[0]}" />
+                                <stop offset="100%" stop-color="${tier.outer[1]}" />
+                            </linearGradient>
+                            <linearGradient id="${innerGrad}" x1="50%" y1="0%" x2="50%" y2="100%">
+                                <stop offset="0%" stop-color="${tier.inner[0]}" />
+                                <stop offset="100%" stop-color="${tier.inner[1]}" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Far outer side petals -->
+                        <path d="M32 48C17 48 6 40 6 30C15 29 24 35 32 48Z" fill="url(#${outerGrad})" opacity="0.88" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                        <path d="M32 48C47 48 58 40 58 30C49 29 40 35 32 48Z" fill="url(#${outerGrad})" opacity="0.88" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                        <!-- Mid side petals -->
+                        <path d="M32 49C18 44 12 31 16 18C25 22 30 33 32 49Z" fill="url(#${outerGrad})" stroke="rgba(255,255,255,0.35)" stroke-width="1.1"/>
+                        <path d="M32 49C46 44 52 31 48 18C39 22 34 33 32 49Z" fill="url(#${outerGrad})" stroke="rgba(255,255,255,0.35)" stroke-width="1.1"/>
+                        <!-- Center bloom petal -->
+                        <path d="M32 10C22 22 21 37 32 50C43 37 42 22 32 10Z" fill="url(#${innerGrad})" stroke="rgba(255,255,255,0.5)" stroke-width="1.2"/>
+                        <!-- Luminous heart -->
+                        <circle cx="32" cy="40" r="3.4" fill="${tier.center}" opacity="0.92"/>
+                    </svg>
+                `;
+            }
+
+            // Spawn subtle rising ocean bubbles
+            const bubbleLayer = document.getElementById('bubble-layer');
+            if (bubbleLayer) {
+                for (let i = 0; i < 14; i++) {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'bubble';
+                    const size = 6 + Math.random() * 14;
+                    bubble.style.width = `${size}px`;
+                    bubble.style.height = `${size}px`;
+                    bubble.style.left = `${Math.random() * 100}vw`;
+                    bubble.style.animationDuration = `${14 + Math.random() * 18}s`;
+                    bubble.style.animationDelay = `${-Math.random() * 20}s`;
+                    bubbleLayer.appendChild(bubble);
+                }
+            }
+
+            // =========================================================================
+            // 3. TOAST NOTIFICATIONS
+            // =========================================================================
+            const toastContainer = document.getElementById('toast-container');
+
+            function showToast(title, message, borderColor = 'rgba(81, 196, 211, 0.45)') {
+                if (!toastContainer) return;
+                const toast = document.createElement('div');
+                toast.className = 'pointer-events-auto glass-panel rounded-2xl px-4 py-3 shadow-glass border transition-all duration-300 opacity-0 translate-y-2';
+                toast.style.borderColor = borderColor;
+                toast.innerHTML = `
+                    <div class="text-xs sm:text-sm font-semibold text-white">${escapeHtml(title)}</div>
+                    <div class="text-[11px] sm:text-xs text-ocean-light/85 mt-0.5 leading-relaxed">${escapeHtml(message)}</div>
+                `;
+                toastContainer.appendChild(toast);
+
+                requestAnimationFrame(() => {
+                    toast.classList.remove('opacity-0', 'translate-y-2');
+                });
+
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    setTimeout(() => toast.remove(), 320);
+                }, 4600);
+            }
+
+            // =========================================================================
+            // 4. LOTUS PROGRESSION & PAUSE / AWAY MODE ENGINE
+            // =========================================================================
+            const petalTracker = document.getElementById('petal-tracker');
+            const pauseToggleBtn = document.getElementById('pause-toggle-btn');
+
+            function getTodayDateStr() {
+                const now = new Date();
+                const y = now.getFullYear();
+                const m = String(now.getMonth() + 1).padStart(2, '0');
+                const d = String(now.getDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            }
+
+            function daysBetweenDates(dateStrA, dateStrB) {
+                if (!dateStrA || !dateStrB) return 0;
+                const [y1, m1, d1] = dateStrA.split('-').map(Number);
+                const [y2, m2, d2] = dateStrB.split('-').map(Number);
+                const utcA = Date.UTC(y1, m1 - 1, d1);
+                const utcB = Date.UTC(y2, m2 - 1, d2);
+                return Math.round((utcB - utcA) / 86400000);
+            }
+
+            function formatElapsedAway(timestamp) {
+                if (!timestamp) return 'just now';
+                const diffMs = Math.max(0, Date.now() - Number(timestamp));
+                const totalSecs = Math.floor(diffMs / 1000);
+                if (totalSecs < 60) {
+                    return `${Math.max(1, totalSecs)}s`;
+                }
+                const totalMins = Math.floor(totalSecs / 60);
+                const hours = Math.floor(totalMins / 60);
+                const mins = totalMins % 60;
+                if (hours >= 24) {
+                    const days = Math.floor(hours / 24);
+                    const remHours = hours % 24;
+                    return `${days}d ${remHours}h`;
+                }
+                if (hours > 0) return `${hours}h ${mins}m`;
+                return `${mins}m`;
+            }
+
+            function safeStorageGet(key, fallback = null) {
+                try {
+                    const val = localStorage.getItem(key);
+                    return val !== null ? val : fallback;
+                } catch (err) {
+                    return fallback;
+                }
+            }
+
+            function safeStorageSet(key, value) {
+                try {
+                    localStorage.setItem(key, value);
+                } catch (err) {
+                    // Gracefully ignore storage errors in restricted contexts
+                }
+            }
+
+            function safeStorageRemove(key) {
+                try {
+                    localStorage.removeItem(key);
+                } catch (err) {
+                    // Gracefully ignore storage errors in restricted contexts
+                }
+            }
+
+            let totalPetals = Math.max(0, parseInt(safeStorageGet(STORAGE_KEYS.PETALS, '0'), 10) || 0);
+            let lastCompletedDate = safeStorageGet(STORAGE_KEYS.LAST_DATE, null);
+            let streakAnchorDate = safeStorageGet(STORAGE_KEYS.STREAK_ANCHOR, lastCompletedDate);
+            let isPaused = safeStorageGet(STORAGE_KEYS.IS_PAUSED, 'false') === 'true';
+            const storedPausedAt = safeStorageGet(STORAGE_KEYS.PAUSED_AT, null);
+            let pausedAt = storedPausedAt ? Number(storedPausedAt) : null;
+
+            function persistLotusState() {
+                safeStorageSet(STORAGE_KEYS.PETALS, String(totalPetals));
+                if (lastCompletedDate) safeStorageSet(STORAGE_KEYS.LAST_DATE, lastCompletedDate);
+                if (streakAnchorDate) safeStorageSet(STORAGE_KEYS.STREAK_ANCHOR, streakAnchorDate);
+                safeStorageSet(STORAGE_KEYS.IS_PAUSED, String(isPaused));
+                if (pausedAt) {
+                    safeStorageSet(STORAGE_KEYS.PAUSED_AT, String(pausedAt));
+                } else {
+                    safeStorageRemove(STORAGE_KEYS.PAUSED_AT);
+                }
+            }
+
+            function getProgressState() {
+                const completeLotuses = Math.floor(totalPetals / PETALS_PER_LOTUS);
+                const workingPetals = totalPetals % PETALS_PER_LOTUS;
+                const tierIndex = Math.min(Math.floor(completeLotuses / LOTUSES_PER_TIER), LOTUS_TIERS.length - 1);
+                const tier = LOTUS_TIERS[tierIndex];
+                const isMaxTier = tierIndex >= LOTUS_TIERS.length - 1;
+                const nextTier = isMaxTier ? null : LOTUS_TIERS[tierIndex + 1];
+                return { tier, tierIndex, completeLotuses, workingPetals, isMaxTier, nextTier };
+            }
+
+            function renderHeaderTracker() {
+                const { tier, completeLotuses, workingPetals } = getProgressState();
+
+                petalTracker.style.borderColor = isPaused ? 'rgba(81, 196, 211, 0.55)' : tier.border;
+                petalTracker.style.boxShadow = isPaused ? '0 0 18px rgba(81, 196, 211, 0.25)' : `0 0 18px ${tier.glow}`;
+
+                petalTracker.innerHTML = `
+                    <div class="flex items-center gap-1.5">
+                        ${createLotusSVG(tier, 'w-7 h-7 sm:w-8 sm:h-8', false)}
+                        <span class="text-sm sm:text-base font-bold text-white tabular-nums">${completeLotuses}</span>
+                    </div>
+                    <span class="h-5 w-px bg-white/15" aria-hidden="true"></span>
+                    <div class="flex items-center gap-1.5">
+                        ${createLotusSVG(tier, 'w-5 h-5', true)}
+                        <span class="text-xs sm:text-sm font-semibold text-ocean-light tabular-nums">${workingPetals}/${PETALS_PER_LOTUS}</span>
+                    </div>
+                `;
+
+                if (isPaused) {
+                    pauseToggleBtn.classList.add('border-ocean-aqua/55', 'bg-ocean-aqua/15', 'text-white');
+                    pauseToggleBtn.classList.remove('border-white/15', 'bg-black/25', 'text-ocean-light/90');
+                    pauseToggleBtn.innerHTML = `
+                        <span class="w-2 h-2 rounded-full bg-ocean-aqua animate-pulse"></span>
+                        <span>Paused &bull; Resume</span>
+                    `;
+                } else {
+                    pauseToggleBtn.classList.remove('border-ocean-aqua/55', 'bg-ocean-aqua/15', 'text-white');
+                    pauseToggleBtn.classList.add('border-white/15', 'bg-black/25', 'text-ocean-light/90');
+                    pauseToggleBtn.innerHTML = `
+                        <svg class="w-3.5 h-3.5 text-ocean-aqua shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Pause</span>
+                    `;
+                }
+            }
+
+            function refreshJourneyModalIfOpen() {
+                const modalEl = document.getElementById('lotus-journey-modal');
+                if (modalEl && !modalEl.classList.contains('hidden') && typeof renderLotusJourney === 'function') {
+                    renderLotusJourney();
+                }
+            }
+
+            function pauseJourney() {
+                if (isPaused) return;
+                isPaused = true;
+                pausedAt = Date.now();
+                persistLotusState();
+                renderHeaderTracker();
+                refreshJourneyModalIfOpen();
+                showToast(
+                    'Away Mode Enabled',
+                    'Your Lotus petals are protected with zero missed-day penalties while you step away.',
+                    'rgba(81, 196, 211, 0.55)'
+                );
+            }
+
+            function resumeJourney(autoFromActivity = false) {
+                if (!isPaused) return;
+                const awayDuration = formatElapsedAway(pausedAt);
+                isPaused = false;
+                pausedAt = null;
+                streakAnchorDate = getTodayDateStr();
+                persistLotusState();
+                renderHeaderTracker();
+                refreshJourneyModalIfOpen();
+                if (!autoFromActivity) {
+                    showToast(
+                        'Welcome Back',
+                        `Away Mode ended after ${awayDuration}. Your Lotus progression resumed with zero penalties.`,
+                        'rgba(81, 196, 211, 0.55)'
+                    );
+                }
+            }
+
+            function checkMissedDaysOnLoad() {
+                if (isPaused || !streakAnchorDate) return;
+                const today = getTodayDateStr();
+                const dayDiff = daysBetweenDates(streakAnchorDate, today);
+                const missedDays = Math.max(0, dayDiff - 1);
+
+                if (missedDays > 0) {
+                    const deducted = Math.min(totalPetals, missedDays);
+                    totalPetals = Math.max(0, totalPetals - deducted);
+                    streakAnchorDate = today;
+                    persistLotusState();
+                    if (deducted > 0) {
+                        showToast(
+                            'Gentle Check-In',
+                            `${missedDays} missed ${missedDays === 1 ? 'day' : 'days'} detected (${deducted} ${deducted === 1 ? 'petal' : 'petals'} rested). Complete a practice today to keep blooming.`,
+                            'rgba(251, 191, 36, 0.45)'
+                        );
+                    }
+                }
+            }
+
+            function earnDailyPetal(completedTabId = null) {
+                const activityId = completedTabId || activeTabId;
+                if (activityId && ACTIVITIES.some(a => a.id === activityId)) {
+                    checkVarietySuggestion(activityId);
+                }
+
+                const today = getTodayDateStr();
+                if (isPaused) {
+                    resumeJourney(true);
+                }
+
+                if (lastCompletedDate === today) {
+                    showToast(
+                        'Practice Recorded',
+                        'You already earned today’s Lotus petal. Every mindful moment still counts.'
+                    );
+                    return;
+                }
+
+                const prevState = getProgressState();
+                totalPetals += 1;
+                lastCompletedDate = today;
+                streakAnchorDate = today;
+                persistLotusState();
+
+                const nextState = getProgressState();
+                renderHeaderTracker();
+                refreshJourneyModalIfOpen();
+
+                if (nextState.tierIndex > prevState.tierIndex) {
+                    showToast(
+                        `New Tier Unlocked: ${nextState.tier.name}!`,
+                        `You completed Lotus #${nextState.completeLotuses} and ascended to Tier ${nextState.tierIndex + 1} of ${LOTUS_TIERS.length}.`,
+                        nextState.tier.border
+                    );
+                } else if (nextState.completeLotuses > prevState.completeLotuses) {
+                    showToast(
+                        `Complete Lotus #${nextState.completeLotuses}!`,
+                        `21 petals assembled into a full ${nextState.tier.name}.`,
+                        nextState.tier.border
+                    );
+                } else {
+                    showToast(
+                        '+1 Lotus Petal Earned',
+                        `${nextState.workingPetals} / ${PETALS_PER_LOTUS} petals toward your next complete Lotus.`,
+                        nextState.tier.border
+                    );
+                }
+            }
+
+            pauseToggleBtn.addEventListener('click', () => {
+                if (isPaused) {
+                    resumeJourney(false);
+                } else {
+                    pauseJourney();
+                }
+            });
+
+            checkMissedDaysOnLoad();
+            renderHeaderTracker();
+
+            // =========================================================================
+            // 5. NAVIGATION TABS & START PAGE VIEW
+            // =========================================================================
+            const ACTIVITIES = [
+                { id: 'grounding', label: 'Grounding' },
+                { id: 'release', label: 'Release' },
+                { id: 'appreciation', label: 'Appreciation' },
+                { id: 'digital-break', label: 'Social Media Break' },
+                { id: 'optimism', label: 'Optimism' },
+                { id: 'do-nice', label: 'Do Nice' },
+                { id: 'life-colors', label: 'Life Colors' }
+            ];
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+            const emptyState = document.getElementById('empty-state');
+            const homeTitleBtn = document.getElementById('home-title-btn');
+            const suggestionBanner = document.getElementById('activity-suggestion-banner');
+            const suggestionText = document.getElementById('activity-suggestion-text');
+            const suggestionTryBtn = document.getElementById('activity-suggestion-try-btn');
+            const suggestionDismissBtn = document.getElementById('activity-suggestion-dismiss-btn');
+
+            let activeTabId = null;
+            let suggestedTabId = null;
+
+            function loadActivityStreak() {
+                try {
+                    const raw = safeStorageGet(STORAGE_KEYS.ACTIVITY_STREAK, null);
+                    if (!raw) return { tab: null, count: 0 };
+                    const parsed = JSON.parse(raw);
+                    return {
+                        tab: typeof parsed.tab === 'string' ? parsed.tab : null,
+                        count: Number.isFinite(parsed.count) ? parsed.count : 0
+                    };
+                } catch (err) {
+                    return { tab: null, count: 0 };
+                }
+            }
+
+            function saveActivityStreak(streak) {
+                safeStorageSet(STORAGE_KEYS.ACTIVITY_STREAK, JSON.stringify(streak));
+            }
+
+            function hideVarietySuggestion() {
+                suggestionBanner.classList.add('hidden');
+                suggestedTabId = null;
+            }
+
+            function checkVarietySuggestion(completedTabId) {
+                const streak = loadActivityStreak();
+                if (streak.tab === completedTabId) {
+                    streak.count += 1;
+                } else {
+                    streak.tab = completedTabId;
+                    streak.count = 1;
+                }
+                saveActivityStreak(streak);
+
+                if (streak.count > 3 && activeTabId === completedTabId) {
+                    const currentObj = ACTIVITIES.find(a => a.id === completedTabId);
+                    const alternatives = ACTIVITIES.filter(a => a.id !== completedTabId);
+                    const pick = alternatives[Math.floor(Math.random() * alternatives.length)];
+                    suggestedTabId = pick.id;
+                    suggestionText.textContent = `You've completed ${currentObj ? currentObj.label : 'this practice'} ${streak.count} times in a row. Would you like to try ${pick.label} for a fresh shift?`;
+                    suggestionTryBtn.textContent = `Try ${pick.label}`;
+                    suggestionBanner.classList.remove('hidden');
+                } else {
+                    hideVarietySuggestion();
+                }
+            }
+
+            function showStartPage() {
+                if (activeTabId === 'release' && typeof cancelReleaseDissolve === 'function') {
+                    cancelReleaseDissolve();
+                }
+                if (activeTabId === 'life-colors' && typeof stopLifeColorsAuto === 'function') {
+                    stopLifeColorsAuto();
+                }
+                activeTabId = null;
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('bg-white/20', 'text-white', 'border-white/30', 'shadow-sm');
+                    btn.classList.add('text-white/80', 'border-transparent');
+                });
+                tabPanels.forEach(panel => {
+                    panel.classList.remove('active-panel');
+                    panel.classList.add('hidden-panel');
+                });
+                hideVarietySuggestion();
+                emptyState.classList.remove('hidden');
+            }
+
+            function activateTab(tabId) {
+                if (activeTabId === tabId) {
+                    showStartPage();
+                    return;
+                }
+
+                if (activeTabId === 'release' && typeof cancelReleaseDissolve === 'function') {
+                    cancelReleaseDissolve();
+                }
+                if (activeTabId === 'life-colors' && typeof stopLifeColorsAuto === 'function') {
+                    stopLifeColorsAuto();
+                }
+
+                activeTabId = tabId;
+                emptyState.classList.add('hidden');
+
+                tabButtons.forEach(btn => {
+                    const isSelected = btn.getAttribute('data-tab') === tabId;
+                    if (isSelected) {
+                        btn.classList.add('bg-white/20', 'text-white', 'border-white/30', 'shadow-sm');
+                        btn.classList.remove('text-white/80', 'border-transparent');
+                    } else {
+                        btn.classList.remove('bg-white/20', 'text-white', 'border-white/30', 'shadow-sm');
+                        btn.classList.add('text-white/80', 'border-transparent');
+                    }
+                });
+
+                tabPanels.forEach(panel => {
+                    if (panel.id === `tab-${tabId}`) {
+                        panel.classList.remove('hidden-panel');
+                        panel.classList.add('active-panel');
+                    } else {
+                        panel.classList.remove('active-panel');
+                        panel.classList.add('hidden-panel');
+                    }
+                });
+
+                if (tabId === 'appreciation' && typeof renderAppreciations === 'function') {
+                    renderAppreciations();
+                }
+
+                hideVarietySuggestion();
+            }
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetTab = btn.getAttribute('data-tab');
+                    if (targetTab) activateTab(targetTab);
+                });
+            });
+
+            homeTitleBtn.addEventListener('click', showStartPage);
+
+            suggestionTryBtn.addEventListener('click', () => {
+                if (suggestedTabId) activateTab(suggestedTabId);
+            });
+
+            suggestionDismissBtn.addEventListener('click', hideVarietySuggestion);
+
+            // Always open cleanly on the Start Page
+            showStartPage();
+
+            // =========================================================================
+            // 6. ACTIVITY 1: 5-4-3-2-1 GROUNDING
+            // =========================================================================
+            const groundingInputs = document.querySelectorAll('.grounding-input');
+            const groundingChecks = document.querySelectorAll('.grounding-check');
+            const groundingCompleteBtn = document.getElementById('grounding-complete-btn');
+            const groundingClearBtn = document.getElementById('grounding-clear-btn');
+            const groundingFeedback = document.getElementById('grounding-feedback');
+            let groundingFeedbackTimeout = null;
+
+            groundingInputs.forEach((input, idx) => {
+                input.addEventListener('input', () => {
+                    if (input.value.trim().length > 0 && groundingChecks[idx]) {
+                        groundingChecks[idx].checked = true;
+                    }
+                });
+            });
+
+            groundingCompleteBtn.addEventListener('click', () => {
+                earnDailyPetal('grounding');
+                if (groundingFeedbackTimeout) clearTimeout(groundingFeedbackTimeout);
+                groundingFeedback.classList.remove('opacity-0');
+                groundingFeedbackTimeout = setTimeout(() => {
+                    groundingFeedback.classList.add('opacity-0');
+                    groundingFeedbackTimeout = null;
+                }, 3600);
+            });
+
+            groundingClearBtn.addEventListener('click', () => {
+                groundingInputs.forEach(input => { input.value = ''; });
+                groundingChecks.forEach(check => { check.checked = false; });
+                if (groundingFeedbackTimeout) {
+                    clearTimeout(groundingFeedbackTimeout);
+                    groundingFeedbackTimeout = null;
+                }
+                groundingFeedback.classList.add('opacity-0');
+            });
+
+            // =========================================================================
+            // 7. ACTIVITY 2: RELEASE YOUR WORRIES
+            // =========================================================================
+            const worryWrapper = document.getElementById('worry-wrapper');
+            const worryInput = document.getElementById('worry-input');
+            const worryInputError = document.getElementById('worry-input-error');
+            const releaseBtn = document.getElementById('release-btn');
+            const releaseBtnLabel = releaseBtn.querySelector('span');
+            const releaseFeedback = document.getElementById('release-feedback');
+            const RELEASE_DURATION_SEC = 20;
+            let releaseCountdownInterval = null;
+            let releaseFinishTimeout = null;
+            let releaseFeedbackTimeout = null;
+
+            function clearWorryInputError() {
+                if (worryInputError) {
+                    worryInputError.classList.add('hidden');
+                }
+                worryInput.classList.remove('border-amber-300/75');
+                worryInput.classList.add('border-white/18');
+                worryInput.removeAttribute('aria-invalid');
+            }
+
+            worryInput.addEventListener('input', () => {
+                if (worryInput.value.trim()) {
+                    clearWorryInputError();
+                }
+            });
+
+            function cancelReleaseDissolve() {
+                if (releaseCountdownInterval) {
+                    clearInterval(releaseCountdownInterval);
+                    releaseCountdownInterval = null;
+                }
+                if (releaseFinishTimeout) {
+                    clearTimeout(releaseFinishTimeout);
+                    releaseFinishTimeout = null;
+                }
+                if (releaseFeedbackTimeout) {
+                    clearTimeout(releaseFeedbackTimeout);
+                    releaseFeedbackTimeout = null;
+                }
+                worryWrapper.classList.remove('dissolving');
+                worryInput.readOnly = false;
+                releaseBtn.disabled = false;
+                if (releaseBtnLabel) {
+                    releaseBtnLabel.textContent = 'Let It Go';
+                }
+                releaseFeedback.classList.add('opacity-0');
+                clearWorryInputError();
+            }
+
+            releaseBtn.addEventListener('click', () => {
+                if (!worryInput.value.trim()) {
+                    if (worryInputError) {
+                        worryInputError.classList.remove('hidden');
+                    }
+                    worryInput.classList.remove('border-white/18');
+                    worryInput.classList.add('border-amber-300/75');
+                    worryInput.setAttribute('aria-invalid', 'true');
+                    worryInput.focus();
+                    return;
+                }
+
+                clearWorryInputError();
+                cancelReleaseDissolve();
+                worryInput.readOnly = true;
+                worryInput.blur();
+                releaseBtn.disabled = true;
+                releaseFeedback.textContent = 'Breathe deeply as your worries fade into the screen...';
+                releaseFeedback.classList.remove('opacity-0');
+                worryWrapper.classList.remove('dissolving');
+                void worryWrapper.offsetWidth;
+                worryWrapper.classList.add('dissolving');
+
+                let secondsLeft = RELEASE_DURATION_SEC;
+                if (releaseBtnLabel) {
+                    releaseBtnLabel.textContent = `Releasing... ${secondsLeft}s`;
+                }
+
+                releaseCountdownInterval = setInterval(() => {
+                    secondsLeft -= 1;
+                    if (secondsLeft > 0 && releaseBtnLabel) {
+                        releaseBtnLabel.textContent = `Releasing... ${secondsLeft}s`;
+                    }
+                }, 1000);
+
+                releaseFinishTimeout = setTimeout(() => {
+                    clearInterval(releaseCountdownInterval);
+                    releaseCountdownInterval = null;
+                    releaseFinishTimeout = null;
+                    worryInput.value = '';
+                    worryInput.readOnly = false;
+                    worryWrapper.classList.remove('dissolving');
+                    releaseBtn.disabled = false;
+                    if (releaseBtnLabel) {
+                        releaseBtnLabel.textContent = 'Let It Go';
+                    }
+                    earnDailyPetal('release');
+                    releaseFeedback.textContent = 'Released. Take a slow, gentle breath.';
+                    releaseFeedback.classList.remove('opacity-0');
+                    releaseFeedbackTimeout = setTimeout(() => {
+                        releaseFeedback.classList.add('opacity-0');
+                        releaseFeedbackTimeout = null;
+                    }, 3800);
+                }, RELEASE_DURATION_SEC * 1000);
+            });
+
+            // =========================================================================
+            // 8. ACTIVITY 3: APPRECIATION JOURNAL
+            // =========================================================================
+            const appreciationInput = document.getElementById('appreciation-input');
+            const appreciationInputError = document.getElementById('appreciation-input-error');
+            const saveAppreciationBtn = document.getElementById('save-appreciation-btn');
+            const appreciationFeedback = document.getElementById('appreciation-feedback');
+            const appreciationCount = document.getElementById('appreciation-count');
+            const appreciationDeleteHint = document.getElementById('appreciation-delete-hint');
+            const appreciationList = document.getElementById('appreciation-list');
+
+            function loadAppreciations() {
+                try {
+                    const parsed = JSON.parse(safeStorageGet(STORAGE_KEYS.APPRECIATIONS, '[]'));
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (err) {
+                    return [];
+                }
+            }
+
+            let appreciationEntries = loadAppreciations();
+            let appreciationFeedbackTimeout = null;
+
+            function saveAppreciations(entries) {
+                appreciationEntries = entries.slice(0, 50);
+                safeStorageSet(STORAGE_KEYS.APPRECIATIONS, JSON.stringify(appreciationEntries));
+            }
+
+            function updateAppreciationCount() {
+                if (!appreciationCount) return;
+                const count = appreciationEntries.length;
+                appreciationCount.textContent = `${count} ${count === 1 ? 'entry' : 'entries'}`;
+            }
+
+            function renderAppreciations() {
+                updateAppreciationCount();
+                if (appreciationDeleteHint) {
+                    appreciationDeleteHint.classList.toggle('hidden', appreciationEntries.length === 0);
+                }
+
+                if (appreciationEntries.length === 0) {
+                    appreciationList.innerHTML = `<p class="text-xs text-white/50 text-center py-4">Your saved appreciations will appear here.</p>`;
+                    return;
+                }
+
+                appreciationList.innerHTML = appreciationEntries.map(entry => `
+                    <div class="bg-white/[0.06] border border-white/12 rounded-2xl p-3.5 flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm text-white/95 leading-relaxed break-words whitespace-pre-line">${escapeHtml(entry.text)}</p>
+                            <span class="block text-[10px] text-ocean-light/65 mt-1.5">${escapeHtml(entry.date)}</span>
+                        </div>
+                        <button
+                            type="button"
+                            data-delete-appreciation="${escapeHtml(String(entry.id))}"
+                            class="text-white/45 hover:text-rose-300 transition-colors p-1 shrink-0 cursor-pointer"
+                            aria-label="Delete appreciation entry"
+                            title="Delete entry"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                `).join('');
+
+                appreciationList.querySelectorAll('[data-delete-appreciation]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const idToRemove = btn.getAttribute('data-delete-appreciation');
+                        const updated = appreciationEntries.filter(item => String(item.id) !== String(idToRemove));
+                        saveAppreciations(updated);
+                        renderAppreciations();
+                    });
+                });
+            }
+
+            function clearAppreciationInputError() {
+                if (appreciationInputError) {
+                    appreciationInputError.classList.add('hidden');
+                }
+                appreciationInput.classList.remove('border-amber-300/75');
+                appreciationInput.classList.add('border-white/18');
+                appreciationInput.removeAttribute('aria-invalid');
+            }
+
+            appreciationInput.addEventListener('input', () => {
+                if (appreciationInput.value.trim()) {
+                    clearAppreciationInputError();
+                }
+            });
+
+            saveAppreciationBtn.addEventListener('click', () => {
+                const text = appreciationInput.value.trim();
+                if (!text) {
+                    if (appreciationInputError) {
+                        appreciationInputError.classList.remove('hidden');
+                    }
+                    appreciationInput.classList.remove('border-white/18');
+                    appreciationInput.classList.add('border-amber-300/75');
+                    appreciationInput.setAttribute('aria-invalid', 'true');
+                    appreciationInput.focus();
+                    return;
+                }
+
+                clearAppreciationInputError();
+                const newEntry = {
+                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                    text,
+                    date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+                };
+                saveAppreciations([newEntry, ...appreciationEntries]);
+                appreciationInput.value = '';
+                renderAppreciations();
+                earnDailyPetal('appreciation');
+
+                if (appreciationFeedbackTimeout) clearTimeout(appreciationFeedbackTimeout);
+                appreciationFeedback.classList.remove('opacity-0');
+                appreciationFeedbackTimeout = setTimeout(() => {
+                    appreciationFeedback.classList.add('opacity-0');
+                    appreciationFeedbackTimeout = null;
+                }, 3600);
+            });
+
+            renderAppreciations();
+
+            // =========================================================================
+            // 8B. ACTIVITY 4: MINDFUL SOCIAL MEDIA BREAK
+            // =========================================================================
+            const breakPresets = document.querySelectorAll('.break-preset');
+            const breakPresetLockNote = document.getElementById('break-preset-lock-note');
+            const breakProgressRing = document.getElementById('break-progress-ring');
+            const breakTimerDisplay = document.getElementById('break-timer-display');
+            const breakTimerState = document.getElementById('break-timer-state');
+            const breakToggleBtn = document.getElementById('break-toggle-btn');
+            const breakResetBtn = document.getElementById('break-reset-btn');
+            const breakFeedback = document.getElementById('break-feedback');
+
+            const BREAK_RING_CIRCUMFERENCE = 2 * Math.PI * 78;
+            let breakTotalMs = 30 * 60 * 1000;
+            let breakRemainingMs = breakTotalMs;
+            let breakEndTime = null;
+            let isBreakRunning = false;
+            let breakInterval = null;
+            let breakFeedbackTimeout = null;
+
+            function formatBreakTime(ms) {
+                const totalSec = Math.max(0, Math.ceil(ms / 1000));
+                const hours = Math.floor(totalSec / 3600);
+                const mins = Math.floor((totalSec % 3600) / 60);
+                const secs = totalSec % 60;
+                if (hours > 0) {
+                    return `${hours}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                }
+                return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }
+
+            function updateBreakDisplay() {
+                const formatted = formatBreakTime(breakRemainingMs);
+                breakTimerDisplay.textContent = formatted;
+                if (formatted.length > 5) {
+                    breakTimerDisplay.classList.remove('text-4xl');
+                    breakTimerDisplay.classList.add('text-3xl');
+                } else {
+                    breakTimerDisplay.classList.remove('text-3xl');
+                    breakTimerDisplay.classList.add('text-4xl');
+                }
+
+                const ratio = breakTotalMs > 0 ? Math.max(0, Math.min(1, breakRemainingMs / breakTotalMs)) : 0;
+                const offset = BREAK_RING_CIRCUMFERENCE * (1 - ratio);
+                breakProgressRing.style.strokeDashoffset = String(offset);
+            }
+
+            function updateBreakPresetHighlight(totalMs) {
+                const selectedMins = Math.round(totalMs / 60000);
+                breakPresets.forEach(btn => {
+                    const isSelected = Number(btn.getAttribute('data-mins')) === selectedMins;
+                    if (isSelected) {
+                        btn.classList.add('bg-white/20', 'text-white', 'border-white/30');
+                        btn.classList.remove('bg-white/10', 'text-white/75', 'border-white/15');
+                    } else {
+                        btn.classList.remove('bg-white/20', 'text-white', 'border-white/30');
+                        btn.classList.add('bg-white/10', 'text-white/75', 'border-white/15');
+                    }
+                });
+            }
+
+            function isBreakInProgress() {
+                return isBreakRunning || (breakRemainingMs > 0 && breakRemainingMs < breakTotalMs);
+            }
+
+            function updateBreakPresetLockState() {
+                const locked = isBreakInProgress();
+                breakPresets.forEach(btn => {
+                    btn.disabled = locked;
+                    btn.title = locked ? 'Tap Reset to change duration' : '';
+                });
+                if (breakPresetLockNote) {
+                    breakPresetLockNote.classList.toggle('hidden', !locked);
+                    if (locked) {
+                        breakPresetLockNote.textContent = isBreakRunning
+                            ? 'Break in progress — tap Reset to change duration.'
+                            : 'Break paused — tap Reset to change duration.';
+                    }
+                }
+            }
+
+            function saveBreakState() {
+                safeStorageSet(STORAGE_KEYS.DIGITAL_BREAK, JSON.stringify({
+                    totalMs: breakTotalMs,
+                    remainingMs: breakRemainingMs,
+                    endTime: breakEndTime,
+                    isRunning: isBreakRunning
+                }));
+            }
+
+            function finishSocialMediaBreak() {
+                if (breakInterval) {
+                    clearInterval(breakInterval);
+                    breakInterval = null;
+                }
+                isBreakRunning = false;
+                breakEndTime = null;
+                breakRemainingMs = 0;
+                updateBreakDisplay();
+                breakTimerState.textContent = 'Complete';
+                breakToggleBtn.textContent = 'Start';
+                updateBreakPresetLockState();
+                safeStorageSet(STORAGE_KEYS.DIGITAL_BREAK, JSON.stringify({
+                    totalMs: breakTotalMs,
+                    remainingMs: breakTotalMs,
+                    endTime: null,
+                    isRunning: false
+                }));
+                earnDailyPetal('digital-break');
+
+                if (breakFeedbackTimeout) clearTimeout(breakFeedbackTimeout);
+                breakFeedback.classList.remove('opacity-0');
+                breakFeedbackTimeout = setTimeout(() => {
+                    breakFeedback.classList.add('opacity-0');
+                    breakFeedbackTimeout = null;
+                }, 4600);
+            }
+
+            function syncBreakTimer() {
+                if (!isBreakRunning || !breakEndTime) return;
+                breakRemainingMs = Math.max(0, breakEndTime - Date.now());
+                if (breakRemainingMs <= 0) {
+                    finishSocialMediaBreak();
+                } else {
+                    updateBreakDisplay();
+                }
+            }
+
+            function startBreakTimer() {
+                if (breakRemainingMs <= 0) {
+                    breakRemainingMs = breakTotalMs;
+                }
+                isBreakRunning = true;
+                breakEndTime = Date.now() + breakRemainingMs;
+                breakTimerState.textContent = 'In Progress';
+                breakToggleBtn.textContent = 'Pause';
+                if (breakFeedbackTimeout) {
+                    clearTimeout(breakFeedbackTimeout);
+                    breakFeedbackTimeout = null;
+                }
+                breakFeedback.classList.add('opacity-0');
+                saveBreakState();
+                updateBreakDisplay();
+                updateBreakPresetLockState();
+                if (breakInterval) clearInterval(breakInterval);
+                breakInterval = setInterval(syncBreakTimer, 250);
+            }
+
+            function pauseBreakTimer() {
+                if (breakEndTime) {
+                    breakRemainingMs = Math.max(0, breakEndTime - Date.now());
+                }
+                if (breakInterval) {
+                    clearInterval(breakInterval);
+                    breakInterval = null;
+                }
+                isBreakRunning = false;
+                breakEndTime = null;
+                breakTimerState.textContent = 'Paused';
+                breakToggleBtn.textContent = 'Resume';
+                saveBreakState();
+                updateBreakDisplay();
+                updateBreakPresetLockState();
+            }
+
+            function resetBreakTimer() {
+                if (breakInterval) {
+                    clearInterval(breakInterval);
+                    breakInterval = null;
+                }
+                isBreakRunning = false;
+                breakEndTime = null;
+                breakRemainingMs = breakTotalMs;
+                breakTimerState.textContent = 'Ready';
+                breakToggleBtn.textContent = 'Start';
+                if (breakFeedbackTimeout) {
+                    clearTimeout(breakFeedbackTimeout);
+                    breakFeedbackTimeout = null;
+                }
+                breakFeedback.classList.add('opacity-0');
+                saveBreakState();
+                updateBreakDisplay();
+                updateBreakPresetLockState();
+            }
+
+            breakPresets.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (isBreakInProgress()) return;
+                    const mins = Number(btn.getAttribute('data-mins')) || 30;
+                    breakTotalMs = mins * 60 * 1000;
+                    updateBreakPresetHighlight(breakTotalMs);
+                    resetBreakTimer();
+                });
+            });
+
+            breakToggleBtn.addEventListener('click', () => {
+                if (isBreakRunning) {
+                    pauseBreakTimer();
+                } else {
+                    startBreakTimer();
+                }
+            });
+
+            breakResetBtn.addEventListener('click', resetBreakTimer);
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && isBreakRunning) {
+                    syncBreakTimer();
+                }
+            });
+
+            window.addEventListener('focus', () => {
+                if (isBreakRunning) {
+                    syncBreakTimer();
+                }
+            });
+
+            function restoreBreakState() {
+                try {
+                    const raw = safeStorageGet(STORAGE_KEYS.DIGITAL_BREAK, null);
+                    if (!raw) {
+                        updateBreakPresetHighlight(breakTotalMs);
+                        updateBreakDisplay();
+                        return;
+                    }
+                    const saved = JSON.parse(raw);
+                    if (saved && Number.isFinite(saved.totalMs) && saved.totalMs > 0) {
+                        breakTotalMs = saved.totalMs;
+                    }
+                    updateBreakPresetHighlight(breakTotalMs);
+
+                    if (saved && saved.isRunning && Number.isFinite(saved.endTime)) {
+                        const remaining = Math.max(0, saved.endTime - Date.now());
+                        if (remaining <= 0) {
+                            finishSocialMediaBreak();
+                        } else {
+                            breakRemainingMs = remaining;
+                            breakEndTime = saved.endTime;
+                            isBreakRunning = true;
+                            breakTimerState.textContent = 'In Progress';
+                            breakToggleBtn.textContent = 'Pause';
+                            updateBreakDisplay();
+                            if (breakInterval) clearInterval(breakInterval);
+                            breakInterval = setInterval(syncBreakTimer, 250);
+                        }
+                    } else if (saved && Number.isFinite(saved.remainingMs) && saved.remainingMs > 0 && saved.remainingMs < breakTotalMs) {
+                        breakRemainingMs = saved.remainingMs;
+                        isBreakRunning = false;
+                        breakEndTime = null;
+                        breakTimerState.textContent = 'Paused';
+                        breakToggleBtn.textContent = 'Resume';
+                        updateBreakDisplay();
+                    } else {
+                        breakRemainingMs = breakTotalMs;
+                        breakTimerState.textContent = 'Ready';
+                        breakToggleBtn.textContent = 'Start';
+                        updateBreakDisplay();
+                    }
+                } catch (err) {
+                    updateBreakPresetHighlight(breakTotalMs);
+                    updateBreakDisplay();
+                } finally {
+                    updateBreakPresetLockState();
+                }
+            }
+
+            restoreBreakState();
+
+            // =========================================================================
+            // 8C. ACTIVITY 5: CULTIVATE OPTIMISM
+            // =========================================================================
+            const optimismStressor = document.getElementById('optimism-stressor');
+            const optimismStressorError = document.getElementById('optimism-stressor-error');
+            const optimismExpectation = document.getElementById('optimism-expectation');
+            const optimismExpectationError = document.getElementById('optimism-expectation-error');
+            const optimismAction = document.getElementById('optimism-action');
+            const optimismActionError = document.getElementById('optimism-action-error');
+            const cultivateOptimismBtn = document.getElementById('cultivate-optimism-btn');
+            const optimismFeedback = document.getElementById('optimism-feedback');
+            const toggleHorizonsBtn = document.getElementById('toggle-horizons-btn');
+            const optimismHorizonsBody = document.getElementById('optimism-horizons-body');
+            const horizonsChevron = document.getElementById('horizons-chevron');
+            const optimismCount = document.getElementById('optimism-count');
+            const optimismDeleteHint = document.getElementById('optimism-delete-hint');
+            const optimismList = document.getElementById('optimism-list');
+
+            function loadOptimismEntries() {
+                try {
+                    const parsed = JSON.parse(safeStorageGet(STORAGE_KEYS.OPTIMISM, '[]'));
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (err) {
+                    return [];
+                }
+            }
+
+            let optimismEntries = loadOptimismEntries();
+            let optimismFeedbackTimeout = null;
+
+            function saveOptimismEntries(entries) {
+                optimismEntries = entries.slice(0, 50);
+                safeStorageSet(STORAGE_KEYS.OPTIMISM, JSON.stringify(optimismEntries));
+            }
+
+            function renderOptimismEntries() {
+                optimismCount.textContent = `${optimismEntries.length} ${optimismEntries.length === 1 ? 'entry' : 'entries'}`;
+                if (optimismDeleteHint) {
+                    optimismDeleteHint.classList.toggle('hidden', optimismEntries.length === 0);
+                }
+
+                if (optimismEntries.length === 0) {
+                    optimismList.innerHTML = `<p class="text-xs text-white/50 text-center py-4">Your saved Bright Horizons will appear here.</p>`;
+                    return;
+                }
+
+                optimismList.innerHTML = optimismEntries.map(entry => `
+                    <div class="bg-white/[0.06] border border-white/12 rounded-2xl p-3.5 space-y-1.5">
+                        <div class="flex items-start justify-between gap-3">
+                            <p class="text-xs sm:text-sm font-medium text-white leading-relaxed break-words whitespace-pre-line">${escapeHtml(entry.expectation)}</p>
+                            <button
+                                type="button"
+                                data-delete-optimism="${escapeHtml(String(entry.id))}"
+                                class="text-white/45 hover:text-rose-300 transition-colors p-1 shrink-0 cursor-pointer"
+                                aria-label="Delete optimism entry"
+                                title="Delete entry"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </button>
+                        </div>
+                        ${entry.stressor ? `<p class="text-[11px] text-ocean-light/70 break-words whitespace-pre-line"><strong class="text-ocean-light/90">Context:</strong> ${escapeHtml(entry.stressor)}</p>` : ''}
+                        ${entry.action ? `<p class="text-[11px] text-emerald-200/85 break-words whitespace-pre-line"><strong class="text-emerald-100">Let's Act On It!</strong> &mdash; ${escapeHtml(entry.action)}</p>` : ''}
+                        <span class="block text-[10px] text-ocean-light/55 pt-0.5">${escapeHtml(entry.date)}</span>
+                    </div>
+                `).join('');
+
+                optimismList.querySelectorAll('[data-delete-optimism]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const idToRemove = btn.getAttribute('data-delete-optimism');
+                        const updated = optimismEntries.filter(item => String(item.id) !== String(idToRemove));
+                        saveOptimismEntries(updated);
+                        renderOptimismEntries();
+                    });
+                });
+            }
+
+            toggleHorizonsBtn.addEventListener('click', () => {
+                const isExpanded = toggleHorizonsBtn.getAttribute('aria-expanded') === 'true';
+                toggleHorizonsBtn.setAttribute('aria-expanded', String(!isExpanded));
+                optimismHorizonsBody.classList.toggle('hidden', isExpanded);
+                horizonsChevron.classList.toggle('rotate-180', isExpanded);
+            });
+
+            function clearOptimismStressorError() {
+                if (optimismStressorError) {
+                    optimismStressorError.classList.add('hidden');
+                }
+                optimismStressor.classList.remove('border-amber-300/75');
+                optimismStressor.classList.add('border-white/15');
+                optimismStressor.removeAttribute('aria-invalid');
+            }
+
+            function clearOptimismExpectationError() {
+                if (optimismExpectationError) {
+                    optimismExpectationError.classList.add('hidden');
+                }
+                optimismExpectation.classList.remove('border-amber-300/75');
+                optimismExpectation.classList.add('border-white/15');
+                optimismExpectation.removeAttribute('aria-invalid');
+            }
+
+            function clearOptimismActionError() {
+                if (optimismActionError) {
+                    optimismActionError.classList.add('hidden');
+                }
+                optimismAction.classList.remove('border-amber-300/75');
+                optimismAction.classList.add('border-white/15');
+                optimismAction.removeAttribute('aria-invalid');
+            }
+
+            optimismStressor.addEventListener('input', () => {
+                if (optimismStressor.value.trim()) {
+                    clearOptimismStressorError();
+                }
+            });
+
+            optimismExpectation.addEventListener('input', () => {
+                if (optimismExpectation.value.trim()) {
+                    clearOptimismExpectationError();
+                }
+            });
+
+            optimismAction.addEventListener('input', () => {
+                if (optimismAction.value.trim()) {
+                    clearOptimismActionError();
+                }
+            });
+
+            cultivateOptimismBtn.addEventListener('click', () => {
+                const stressor = optimismStressor.value.trim();
+                const expectation = optimismExpectation.value.trim();
+                const action = optimismAction.value.trim();
+                let firstInvalidField = null;
+
+                if (!stressor) {
+                    if (optimismStressorError) {
+                        optimismStressorError.classList.remove('hidden');
+                    }
+                    optimismStressor.classList.remove('border-white/15');
+                    optimismStressor.classList.add('border-amber-300/75');
+                    optimismStressor.setAttribute('aria-invalid', 'true');
+                    firstInvalidField = optimismStressor;
+                } else {
+                    clearOptimismStressorError();
+                }
+
+                if (!expectation) {
+                    if (optimismExpectationError) {
+                        optimismExpectationError.classList.remove('hidden');
+                    }
+                    optimismExpectation.classList.remove('border-white/15');
+                    optimismExpectation.classList.add('border-amber-300/75');
+                    optimismExpectation.setAttribute('aria-invalid', 'true');
+                    if (!firstInvalidField) firstInvalidField = optimismExpectation;
+                } else {
+                    clearOptimismExpectationError();
+                }
+
+                if (!action) {
+                    if (optimismActionError) {
+                        optimismActionError.classList.remove('hidden');
+                    }
+                    optimismAction.classList.remove('border-white/15');
+                    optimismAction.classList.add('border-amber-300/75');
+                    optimismAction.setAttribute('aria-invalid', 'true');
+                    if (!firstInvalidField) firstInvalidField = optimismAction;
+                } else {
+                    clearOptimismActionError();
+                }
+
+                if (firstInvalidField) {
+                    firstInvalidField.focus();
+                    return;
+                }
+
+                const newEntry = {
+                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                    stressor,
+                    expectation,
+                    action,
+                    date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+                };
+                saveOptimismEntries([newEntry, ...optimismEntries]);
+
+                optimismStressor.value = '';
+                optimismExpectation.value = '';
+                optimismAction.value = '';
+
+                toggleHorizonsBtn.setAttribute('aria-expanded', 'true');
+                optimismHorizonsBody.classList.remove('hidden');
+                horizonsChevron.classList.remove('rotate-180');
+
+                renderOptimismEntries();
+                earnDailyPetal('optimism');
+
+                if (optimismFeedbackTimeout) clearTimeout(optimismFeedbackTimeout);
+                optimismFeedback.classList.remove('opacity-0', 'max-h-0');
+                optimismFeedback.classList.add('opacity-100', 'max-h-24', 'py-3');
+                optimismFeedbackTimeout = setTimeout(() => {
+                    optimismFeedback.classList.add('opacity-0', 'max-h-0');
+                    optimismFeedback.classList.remove('opacity-100', 'max-h-24', 'py-3');
+                    optimismFeedbackTimeout = null;
+                }, 4200);
+            });
+
+            renderOptimismEntries();
+
+            // --- Activity 6: Do Nice ---
+            const doNiceChecks = document.querySelectorAll('.do-nice-check');
+            const doNiceItems = document.querySelectorAll('.do-nice-item');
+            const doNiceNote = document.getElementById('do-nice-note');
+            const doNiceCompleteBtn = document.getElementById('do-nice-complete-btn');
+            const doNicePickBtn = document.getElementById('do-nice-pick-btn');
+            const doNiceFeedback = document.getElementById('do-nice-feedback');
+            const doNiceCount = document.getElementById('do-nice-count');
+            const doNiceDeleteHint = document.getElementById('do-nice-delete-hint');
+            const doNiceList = document.getElementById('do-nice-list');
+
+            function loadDoNiceEntries() {
+                try {
+                    const parsed = JSON.parse(safeStorageGet(STORAGE_KEYS.DO_NICE, '[]'));
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (err) {
+                    return [];
+                }
+            }
+
+            let doNiceEntries = loadDoNiceEntries();
+            let doNiceFeedbackTimeout = null;
+            let lastRandomNiceIdx = null;
+            let doNiceHighlightTimeout = null;
+
+            function saveDoNiceEntries(entries) {
+                doNiceEntries = entries.slice(0, 50);
+                safeStorageSet(STORAGE_KEYS.DO_NICE, JSON.stringify(doNiceEntries));
+            }
+
+            function showDoNiceFeedback(message) {
+                if (doNiceFeedbackTimeout) clearTimeout(doNiceFeedbackTimeout);
+                doNiceFeedback.textContent = message;
+                doNiceFeedback.classList.remove('opacity-0');
+                doNiceFeedbackTimeout = setTimeout(() => {
+                    doNiceFeedback.classList.add('opacity-0');
+                    doNiceFeedbackTimeout = null;
+                }, 3800);
+            }
+
+            function renderDoNiceEntries() {
+                doNiceCount.textContent = `${doNiceEntries.length} ${doNiceEntries.length === 1 ? 'entry' : 'entries'}`;
+                if (doNiceDeleteHint) {
+                    doNiceDeleteHint.classList.toggle('hidden', doNiceEntries.length === 0);
+                }
+
+                if (doNiceEntries.length === 0) {
+                    doNiceList.innerHTML = `<p class="text-xs text-white/50 text-center py-4">Your completed nice acts will appear here.</p>`;
+                    return;
+                }
+
+                doNiceList.innerHTML = doNiceEntries.map(entry => `
+                    <div class="bg-white/[0.06] border border-white/12 rounded-2xl p-3.5 space-y-2">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${(entry.acts || []).map(act => `
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-ocean-teal/55 text-ocean-light border border-ocean-aqua/30">${escapeHtml(act)}</span>
+                                `).join('')}
+                            </div>
+                            <button
+                                type="button"
+                                data-delete-do-nice="${escapeHtml(String(entry.id))}"
+                                class="text-white/45 hover:text-rose-300 transition-colors p-1 shrink-0 cursor-pointer"
+                                aria-label="Delete nice act entry"
+                                title="Delete entry"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </button>
+                        </div>
+                        ${entry.note ? `<p class="text-xs text-white/85 leading-relaxed break-words">${escapeHtml(entry.note)}</p>` : ''}
+                        <span class="block text-[10px] text-ocean-light/55">${escapeHtml(entry.date)}</span>
+                    </div>
+                `).join('');
+
+                doNiceList.querySelectorAll('[data-delete-do-nice]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const idToRemove = btn.getAttribute('data-delete-do-nice');
+                        const updated = doNiceEntries.filter(item => String(item.id) !== String(idToRemove));
+                        saveDoNiceEntries(updated);
+                        renderDoNiceEntries();
+                    });
+                });
+            }
+
+            doNiceChecks.forEach((chk, idx) => {
+                chk.addEventListener('change', () => {
+                    if (idx === lastRandomNiceIdx) {
+                        lastRandomNiceIdx = null;
+                    }
+                });
+            });
+
+            doNicePickBtn.addEventListener('click', () => {
+                const previousIdx = lastRandomNiceIdx;
+                if (previousIdx !== null && doNiceChecks[previousIdx]) {
+                    doNiceChecks[previousIdx].checked = false;
+                    if (doNiceItems[previousIdx]) {
+                        doNiceItems[previousIdx].classList.remove('ring-2', 'ring-ocean-aqua/70', 'bg-white/15');
+                    }
+                }
+                if (doNiceHighlightTimeout) {
+                    clearTimeout(doNiceHighlightTimeout);
+                    doNiceHighlightTimeout = null;
+                }
+
+                const unchecked = [];
+                doNiceChecks.forEach((chk, idx) => {
+                    if (!chk.checked) unchecked.push(idx);
+                });
+                const freshUnchecked = unchecked.filter(idx => idx !== previousIdx);
+                const allIndices = Array.from({ length: doNiceChecks.length }, (_, i) => i);
+                const freshAll = allIndices.filter(idx => idx !== previousIdx);
+                const pool = freshUnchecked.length > 0
+                    ? freshUnchecked
+                    : (unchecked.length > 0 ? unchecked : (freshAll.length > 0 ? freshAll : allIndices));
+                const chosenIdx = pool[Math.floor(Math.random() * pool.length)];
+
+                lastRandomNiceIdx = chosenIdx;
+                doNiceChecks[chosenIdx].checked = true;
+                const chosenCard = doNiceItems[chosenIdx];
+                if (chosenCard) {
+                    chosenCard.classList.add('ring-2', 'ring-ocean-aqua/70', 'bg-white/15');
+                    chosenCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    doNiceHighlightTimeout = setTimeout(() => {
+                        chosenCard.classList.remove('ring-2', 'ring-ocean-aqua/70', 'bg-white/15');
+                        doNiceHighlightTimeout = null;
+                    }, 1600);
+                }
+            });
+
+            doNiceCompleteBtn.addEventListener('click', () => {
+                const selectedActs = [];
+                doNiceChecks.forEach(chk => {
+                    if (chk.checked) selectedActs.push(chk.value);
+                });
+
+                if (selectedActs.length === 0) {
+                    showDoNiceFeedback('Choose at least one nice act above, or tap "Pick For Me".');
+                    return;
+                }
+
+                const newEntry = {
+                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                    acts: selectedActs,
+                    note: doNiceNote.value.trim(),
+                    date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+                };
+                saveDoNiceEntries([newEntry, ...doNiceEntries]);
+
+                doNiceChecks.forEach(chk => { chk.checked = false; });
+                if (lastRandomNiceIdx !== null && doNiceItems[lastRandomNiceIdx]) {
+                    doNiceItems[lastRandomNiceIdx].classList.remove('ring-2', 'ring-ocean-aqua/70', 'bg-white/15');
+                }
+                if (doNiceHighlightTimeout) {
+                    clearTimeout(doNiceHighlightTimeout);
+                    doNiceHighlightTimeout = null;
+                }
+                lastRandomNiceIdx = null;
+                doNiceNote.value = '';
+                renderDoNiceEntries();
+                earnDailyPetal('do-nice');
+                showDoNiceFeedback('Lovely choice. Small acts of kindness ripple outward.');
+            });
+
+            renderDoNiceEntries();
+
+            // =========================================================================
+            // 8D. ACTIVITY 7: LIFE COLORS (7-TO-1 COLOR DESCENT & 1-TO-10 RETURN)
+            // =========================================================================
+            const LIFE_COLORS_STEPS = [
+                {
+                    num: 7,
+                    name: 'Red',
+                    cue: 'like cherries',
+                    guidance: 'Breathe in slowly and picture rich, vibrant red like cherries.',
+                    bg: '#dc2626',
+                    border: 'rgba(254, 202, 202, 0.72)',
+                    glow: '0 0 42px rgba(239, 68, 68, 0.48), inset 0 0 24px rgba(255, 255, 255, 0.16)',
+                    dot: '#ef4444'
+                },
+                {
+                    num: 6,
+                    name: 'Orange',
+                    cue: 'like warm sunset glow',
+                    guidance: 'Let your shoulders soften into warm, radiant orange like a calm sunset.',
+                    bg: '#ea580c',
+                    border: 'rgba(254, 215, 170, 0.72)',
+                    glow: '0 0 42px rgba(249, 115, 22, 0.48), inset 0 0 24px rgba(255, 255, 255, 0.16)',
+                    dot: '#f97316'
+                },
+                {
+                    num: 5,
+                    name: 'Yellow',
+                    cue: 'like gentle sunshine',
+                    guidance: 'Feel golden, comforting yellow warmth spreading gently through your breath.',
+                    bg: '#ca8a04',
+                    border: 'rgba(254, 240, 138, 0.74)',
+                    glow: '0 0 42px rgba(234, 179, 8, 0.46), inset 0 0 24px rgba(255, 255, 255, 0.18)',
+                    dot: '#eab308'
+                },
+                {
+                    num: 4,
+                    name: 'Green',
+                    cue: 'like lush meadow leaves',
+                    guidance: 'Rest into fresh, balanced green like leaves swaying in a soft breeze.',
+                    bg: '#15803d',
+                    border: 'rgba(187, 247, 208, 0.68)',
+                    glow: '0 0 42px rgba(34, 197, 94, 0.44), inset 0 0 24px rgba(255, 255, 255, 0.15)',
+                    dot: '#22c55e'
+                },
+                {
+                    num: 3,
+                    name: 'Ocean Blue',
+                    cue: 'like calm deep water',
+                    guidance: 'Drift into tranquil ocean blue—weightless, steady, and unhurried.',
+                    bg: '#0369a1',
+                    border: 'rgba(186, 230, 253, 0.70)',
+                    glow: '0 0 44px rgba(14, 165, 233, 0.48), inset 0 0 26px rgba(255, 255, 255, 0.16)',
+                    dot: '#0ea5e9'
+                },
+                {
+                    num: 2,
+                    name: 'Violet Purple',
+                    cue: 'like peaceful twilight',
+                    guidance: 'Sink deeper into soft violet purple as the noise of the day fades away.',
+                    bg: '#6d28d9',
+                    border: 'rgba(221, 214, 254, 0.70)',
+                    glow: '0 0 44px rgba(139, 92, 246, 0.48), inset 0 0 26px rgba(255, 255, 255, 0.15)',
+                    dot: '#8b5cf6'
+                },
+                {
+                    num: 1,
+                    name: 'Deep Space Indigo',
+                    cue: 'like the quiet night sky',
+                    guidance: 'Arrive in deep, serene indigo stillness. Rest here for a calm breath.',
+                    bg: '#312e81',
+                    border: 'rgba(199, 210, 254, 0.66)',
+                    glow: '0 0 48px rgba(99, 102, 241, 0.46), inset 0 0 28px rgba(255, 255, 255, 0.14)',
+                    dot: '#6366f1'
+                }
+            ];
+
+            const LIFE_COLORS_RETURN = [
+                { num: 1,  cue: 'beginning to stir',       guidance: 'Count 1 — Gently sense your breath in the stillness.',                     bg: '#312e81', border: 'rgba(199, 210, 254, 0.65)', glow: '0 0 40px rgba(99, 102, 241, 0.42)' },
+                { num: 2,  cue: 'soft awareness',          guidance: 'Count 2 — Feel the calm weight of your body supported beneath you.',       bg: '#3730a3', border: 'rgba(199, 210, 254, 0.68)', glow: '0 0 40px rgba(109, 114, 246, 0.42)' },
+                { num: 3,  cue: 'rising gently',           guidance: 'Count 3 — Let a soft wave of clarity rise slowly upward.',                 bg: '#1e40af', border: 'rgba(191, 219, 254, 0.70)', glow: '0 0 42px rgba(59, 130, 246, 0.44)' },
+                { num: 4,  cue: 'easing back in',          guidance: 'Count 4 — Notice the gentle rhythm of your inhale and exhale.',            bg: '#0369a1', border: 'rgba(186, 230, 253, 0.72)', glow: '0 0 42px rgba(14, 165, 233, 0.45)' },
+                { num: 5,  cue: 'halfway home',            guidance: 'Count 5 — Halfway back, carrying this quiet ease with you.',               bg: '#0e7490', border: 'rgba(165, 243, 252, 0.74)', glow: '0 0 44px rgba(6, 182, 212, 0.46)' },
+                { num: 6,  cue: 'light returning',         guidance: 'Count 6 — Gently wiggle your fingers and toes at your own pace.',          bg: '#0f766e', border: 'rgba(153, 246, 228, 0.74)', glow: '0 0 44px rgba(20, 184, 166, 0.46)' },
+                { num: 7,  cue: 'calm & present',          guidance: 'Count 7 — Notice the sounds and light in the room around you.',            bg: '#0d9488', border: 'rgba(204, 251, 241, 0.76)', glow: '0 0 46px rgba(45, 212, 191, 0.48)' },
+                { num: 8,  cue: 'bright & clear',          guidance: 'Count 8 — Feel your mind refreshed, steady, and clear.',                   bg: '#0891b2', border: 'rgba(207, 250, 254, 0.78)', glow: '0 0 46px rgba(56, 189, 248, 0.50)' },
+                { num: 9,  cue: 'nearly awake',            guidance: 'Count 9 — Take a fuller, energizing breath into your chest.',              bg: '#0284c7', border: 'rgba(224, 242, 254, 0.82)', glow: '0 0 48px rgba(81, 196, 211, 0.52)' },
+                { num: 10, cue: 'refreshed & centered',    guidance: 'Count 10 — Fully returned, calm, and ready for the rest of your day.',     bg: '#126e82', border: 'rgba(216, 243, 248, 0.88)', glow: '0 0 52px rgba(81, 196, 211, 0.58)' }
+            ];
+
+            const lcPhaseBadge = document.getElementById('lc-phase-badge');
+            const lcOrb = document.getElementById('lc-orb');
+            const lcOrbText = document.getElementById('lc-orb-text');
+            const lcNumber = document.getElementById('lc-number');
+            const lcColorName = document.getElementById('lc-color-name');
+            const lcColorCue = document.getElementById('lc-color-cue');
+            const lcGuidanceText = document.getElementById('lc-guidance-text');
+            const lcSpectrumStrip = document.getElementById('lc-spectrum-strip');
+            const lcReturnStrip = document.getElementById('lc-return-strip');
+            const lcNextBtn = document.getElementById('lc-next-btn');
+            const lcAutoBtn = document.getElementById('lc-auto-btn');
+            const lcResetBtn = document.getElementById('lc-reset-btn');
+            const lcFeedback = document.getElementById('lc-feedback');
+
+            let lcPhase = 'descent'; // 'descent' | 'return'
+            let lcDescentIdx = 0;    // 0 (7 Red) .. 6 (1 Deep Space Indigo)
+            let lcReturnCount = 1;   // 1 .. 10
+            let lcCompleted = false;
+            let lcAutoTimer = null;
+            let lcAutoActive = false;
+            let lcTextSwapTimer = null;
+            let lcFeedbackTimeout = null;
+            let lcHasRenderedOnce = false;
+
+            function stopLifeColorsAuto() {
+                lcAutoActive = false;
+                if (lcAutoTimer) {
+                    clearTimeout(lcAutoTimer);
+                    lcAutoTimer = null;
+                }
+                lcAutoBtn.textContent = 'Auto-Guide';
+                lcAutoBtn.classList.remove('bg-ocean-aqua/25', 'border-ocean-aqua/60', 'text-white');
+                lcAutoBtn.classList.add('bg-white/12', 'border-white/15', 'text-ocean-light');
+            }
+
+            function applyLifeColorsText(numText, nameText, cueText, guidanceText, animate = true) {
+                if (lcTextSwapTimer) {
+                    clearTimeout(lcTextSwapTimer);
+                    lcTextSwapTimer = null;
+                }
+
+                if (!animate) {
+                    lcOrbText.classList.remove('lc-text-fading');
+                    lcGuidanceText.classList.remove('lc-text-fading');
+                    lcNumber.textContent = numText;
+                    lcColorName.textContent = nameText;
+                    lcColorCue.textContent = cueText;
+                    lcGuidanceText.textContent = guidanceText;
+                    return;
+                }
+
+                lcOrbText.classList.add('lc-text-fading');
+                lcGuidanceText.classList.add('lc-text-fading');
+
+                lcTextSwapTimer = setTimeout(() => {
+                    lcNumber.textContent = numText;
+                    lcColorName.textContent = nameText;
+                    lcColorCue.textContent = cueText;
+                    lcGuidanceText.textContent = guidanceText;
+
+                    requestAnimationFrame(() => {
+                        lcOrbText.classList.remove('lc-text-fading');
+                        lcGuidanceText.classList.remove('lc-text-fading');
+                    });
+                    lcTextSwapTimer = null;
+                }, 420);
+            }
+
+            function renderLifeColorsStrips() {
+                // 7-to-1 Spectrum Dots
+                lcSpectrumStrip.innerHTML = LIFE_COLORS_STEPS.map((step, idx) => {
+                    const isCurrent = lcPhase === 'descent' && idx === lcDescentIdx;
+                    const isVisited = lcPhase === 'return' || idx < lcDescentIdx;
+                    return `
+                        <button
+                            type="button"
+                            data-lc-step="${idx}"
+                            title="${step.num} — ${step.name}"
+                            aria-label="Jump to ${step.num} ${step.name}"
+                            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-[11px] font-bold transition-all duration-300 cursor-pointer border ${isCurrent ? 'scale-110 ring-2 ring-white/80 text-white border-white' : isVisited ? 'opacity-90 text-white/95 border-white/40 hover:scale-105' : 'opacity-45 text-white/80 border-white/20 hover:opacity-80'}"
+                            style="background-color: ${step.dot};"
+                        >${step.num}</button>
+                    `;
+                }).join('');
+
+                lcSpectrumStrip.querySelectorAll('[data-lc-step]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        stopLifeColorsAuto();
+                        lcCompleted = false;
+                        lcPhase = 'descent';
+                        lcDescentIdx = Number(btn.getAttribute('data-lc-step')) || 0;
+                        if (lcFeedbackTimeout) {
+                            clearTimeout(lcFeedbackTimeout);
+                            lcFeedbackTimeout = null;
+                        }
+                        lcFeedback.classList.add('opacity-0');
+                        renderLifeColors(true);
+                    });
+                });
+
+                // 1-to-10 Return Pills
+                if (lcPhase === 'return') {
+                    lcReturnStrip.classList.remove('hidden');
+                    lcReturnStrip.classList.add('flex');
+                    lcReturnStrip.innerHTML = LIFE_COLORS_RETURN.map(item => {
+                        const isCurrent = item.num === lcReturnCount;
+                        const isDone = item.num < lcReturnCount;
+                        return `
+                            <button
+                                type="button"
+                                data-lc-return="${item.num}"
+                                aria-label="Return count ${item.num}"
+                                class="w-7 h-7 rounded-full text-[11px] font-semibold transition-all duration-300 cursor-pointer border ${isCurrent ? 'bg-ocean-aqua/40 text-white border-white scale-110 shadow-sm' : isDone ? 'bg-white/20 text-ocean-light border-white/35' : 'bg-white/5 text-white/50 border-white/15 hover:bg-white/15'}"
+                            >${item.num}</button>
+                        `;
+                    }).join('');
+
+                    lcReturnStrip.querySelectorAll('[data-lc-return]').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            stopLifeColorsAuto();
+                            lcCompleted = false;
+                            lcReturnCount = Number(btn.getAttribute('data-lc-return')) || 1;
+                            renderLifeColors(true);
+                        });
+                    });
+                } else {
+                    lcReturnStrip.classList.add('hidden');
+                    lcReturnStrip.classList.remove('flex');
+                }
+            }
+
+            function renderLifeColors(animateText = true) {
+                const shouldAnimate = animateText && lcHasRenderedOnce;
+                lcHasRenderedOnce = true;
+
+                if (lcPhase === 'descent') {
+                    const step = LIFE_COLORS_STEPS[lcDescentIdx];
+                    const orbDuration = (step.num === 3 || step.num === 2 || step.num === 1) ? '4.5s' : '4s';
+                    lcOrb.style.transitionDuration = orbDuration;
+                    lcOrb.style.backgroundColor = step.bg;
+                    lcOrb.style.borderColor = step.border;
+                    lcOrb.style.boxShadow = step.glow;
+
+                    lcPhaseBadge.textContent = 'Color Descent • 7 to 1';
+                    applyLifeColorsText(String(step.num), step.name, step.cue, step.guidance, shouldAnimate);
+
+                    if (lcDescentIdx < LIFE_COLORS_STEPS.length - 1) {
+                        const nextStep = LIFE_COLORS_STEPS[lcDescentIdx + 1];
+                        lcNextBtn.textContent = `Next Color (${nextStep.num} • ${nextStep.name})`;
+                    } else {
+                        lcNextBtn.textContent = 'Begin Gentle Return (1 to 10)';
+                    }
+                } else {
+                    const ret = LIFE_COLORS_RETURN[lcReturnCount - 1];
+                    const orbDuration = lcReturnCount <= 3 ? '4.5s' : '4s';
+                    lcOrb.style.transitionDuration = orbDuration;
+                    lcOrb.style.backgroundColor = ret.bg;
+                    lcOrb.style.borderColor = ret.border;
+                    lcOrb.style.boxShadow = ret.glow;
+
+                    lcPhaseBadge.textContent = 'Gentle Return • 1 to 10';
+                    applyLifeColorsText(String(ret.num), 'Returning', ret.cue, ret.guidance, shouldAnimate);
+
+                    if (lcReturnCount < 10) {
+                        lcNextBtn.textContent = `Count ${lcReturnCount + 1} of 10`;
+                    } else if (lcCompleted) {
+                        lcNextBtn.textContent = 'Start New Session';
+                    } else {
+                        lcNextBtn.textContent = 'Complete Life Colors';
+                    }
+                }
+
+                renderLifeColorsStrips();
+            }
+
+            function advanceLifeColors() {
+                if (lcPhase === 'descent') {
+                    if (lcDescentIdx < LIFE_COLORS_STEPS.length - 1) {
+                        lcDescentIdx += 1;
+                        renderLifeColors(true);
+                        return false;
+                    }
+                    lcPhase = 'return';
+                    lcReturnCount = 1;
+                    renderLifeColors(true);
+                    return false;
+                }
+
+                if (lcReturnCount < 10) {
+                    lcReturnCount += 1;
+                    renderLifeColors(true);
+                    return false;
+                }
+
+                // Completed full 7-to-1 and 1-to-10 cycle
+                lcCompleted = true;
+                stopLifeColorsAuto();
+                lcNextBtn.textContent = 'Start New Session';
+                earnDailyPetal('life-colors');
+                if (lcFeedbackTimeout) clearTimeout(lcFeedbackTimeout);
+                lcFeedback.classList.remove('opacity-0');
+                lcFeedbackTimeout = setTimeout(() => {
+                    lcFeedback.classList.add('opacity-0');
+                    lcFeedbackTimeout = null;
+                }, 4600);
+                return true;
+            }
+
+            function scheduleLifeColorsAuto() {
+                if (!lcAutoActive) return;
+                let stepDelayMs = 4500;
+                if (lcPhase === 'return') {
+                    stepDelayMs = lcReturnCount <= 3 ? 4500 : 4000;
+                }
+
+                lcAutoTimer = setTimeout(() => {
+                    if (!lcAutoActive) return;
+                    const finished = advanceLifeColors();
+                    if (!finished && lcAutoActive) {
+                        scheduleLifeColorsAuto();
+                    }
+                }, stepDelayMs);
+            }
+
+            lcNextBtn.addEventListener('click', () => {
+                stopLifeColorsAuto();
+                if (lcCompleted) {
+                    lcCompleted = false;
+                    lcPhase = 'descent';
+                    lcDescentIdx = 0;
+                    lcReturnCount = 1;
+                    if (lcFeedbackTimeout) {
+                        clearTimeout(lcFeedbackTimeout);
+                        lcFeedbackTimeout = null;
+                    }
+                    lcFeedback.classList.add('opacity-0');
+                    renderLifeColors(true);
+                    return;
+                }
+                advanceLifeColors();
+            });
+
+            lcAutoBtn.addEventListener('click', () => {
+                if (lcAutoActive) {
+                    stopLifeColorsAuto();
+                } else {
+                    if (lcCompleted) {
+                        lcCompleted = false;
+                        lcPhase = 'descent';
+                        lcDescentIdx = 0;
+                        lcReturnCount = 1;
+                        renderLifeColors(true);
+                    }
+                    lcAutoActive = true;
+                    if (lcFeedbackTimeout) {
+                        clearTimeout(lcFeedbackTimeout);
+                        lcFeedbackTimeout = null;
+                    }
+                    lcFeedback.classList.add('opacity-0');
+                    lcAutoBtn.textContent = 'Pause Guide';
+                    lcAutoBtn.classList.add('bg-ocean-aqua/25', 'border-ocean-aqua/60', 'text-white');
+                    lcAutoBtn.classList.remove('bg-white/12', 'border-white/15', 'text-ocean-light');
+                    scheduleLifeColorsAuto();
+                }
+            });
+
+            lcResetBtn.addEventListener('click', () => {
+                stopLifeColorsAuto();
+                lcCompleted = false;
+                lcPhase = 'descent';
+                lcDescentIdx = 0;
+                lcReturnCount = 1;
+                if (lcFeedbackTimeout) {
+                    clearTimeout(lcFeedbackTimeout);
+                    lcFeedbackTimeout = null;
+                }
+                lcFeedback.classList.add('opacity-0');
+                renderLifeColors(true);
+            });
+
+            renderLifeColors(false);
+
+            // =========================================================================
+            // 9. LOTUS JOURNEY MODAL
+            // =========================================================================
+            const journeyModal = document.getElementById('lotus-journey-modal');
+            const journeyContent = document.getElementById('lotus-journey-content');
+            const closeJourneyBtn = document.getElementById('close-journey-btn');
+            const journeyShowcase = document.getElementById('journey-showcase');
+            const journeyPausePanel = document.getElementById('journey-pause-panel');
+            const journeyUnlockedCount = document.getElementById('journey-unlocked-count');
+            const journeyTiersGrid = document.getElementById('journey-tiers-grid');
+            let journeyCloseTimeout = null;
+
+            function renderLotusJourney() {
+                const { tier, tierIndex, completeLotuses, workingPetals, isMaxTier, nextTier } = getProgressState();
+                const progressPct = Math.round((workingPetals / PETALS_PER_LOTUS) * 100);
+                const petalsRemaining = PETALS_PER_LOTUS - workingPetals;
+
+                journeyShowcase.style.borderColor = tier.border;
+                journeyShowcase.style.boxShadow = `0 0 28px ${tier.glow}`;
+
+                journeyShowcase.innerHTML = `
+                    <div class="flex flex-col items-center justify-center shrink-0">
+                        ${createLotusSVG(tier, 'w-20 h-20 sm:w-24 sm:h-24', false)}
+                        <span class="mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/12 text-ocean-light border border-white/15">
+                            Tier ${tierIndex + 1} / ${LOTUS_TIERS.length}
+                        </span>
+                    </div>
+                    <div class="flex-1 w-full text-center sm:text-left">
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">${escapeHtml(tier.name)}</h3>
+                        <p class="text-xs sm:text-sm text-ocean-light/85 mt-1">
+                            <strong class="text-white">${completeLotuses}</strong> complete ${completeLotuses === 1 ? 'Lotus' : 'Lotuses'} &bull;
+                            <strong class="text-white">${totalPetals}</strong> total ${totalPetals === 1 ? 'petal' : 'petals'}
+                        </p>
+                        <div class="mt-3.5">
+                            <div class="flex items-center justify-between text-xs text-ocean-light/80 mb-1.5">
+                                <span>Current Lotus Bloom</span>
+                                <span class="font-semibold text-white tabular-nums">${workingPetals} / ${PETALS_PER_LOTUS} petals</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-black/35 rounded-full overflow-hidden border border-white/12">
+                                <div class="h-full rounded-full transition-all duration-500" style="width: ${progressPct}%; background: linear-gradient(90deg, ${tier.outer[0]}, ${tier.inner[0]});"></div>
+                            </div>
+                            <p class="text-[11px] text-ocean-light/70 mt-2">
+                                ${isMaxTier
+                                    ? 'You have unlocked the highest Turquoise Lotus tier—keep blooming every day.'
+                                    : `${petalsRemaining} more ${petalsRemaining === 1 ? 'petal' : 'petals'} to unlock ${escapeHtml(nextTier.name)}.`
+                                }
+                            </p>
+                        </div>
+                    </div>
+                `;
+
+                journeyPausePanel.innerHTML = isPaused
+                    ? `
+                        <div class="bg-ocean-aqua/15 border border-ocean-aqua/45 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2 text-sm font-semibold text-white">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-ocean-aqua animate-pulse"></span>
+                                    <span>Away Mode Active (${escapeHtml(formatElapsedAway(pausedAt))})</span>
+                                </div>
+                                <p class="text-xs text-ocean-light/85 mt-1">
+                                    Your petals are safely paused with zero missed-day deductions until you resume or complete a practice.
+                                </p>
+                            </div>
+                            <button id="journey-resume-btn" type="button" class="px-4 py-2 rounded-xl bg-ocean-teal hover:bg-ocean-teal/90 text-white text-xs font-semibold border border-white/25 transition-all shrink-0 cursor-pointer">
+                                Resume Journey
+                            </button>
+                        </div>
+                    `
+                    : `
+                        <div class="bg-white/[0.06] border border-white/12 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="text-sm font-semibold text-white">Stepping Away for 27+ Hours?</div>
+                                <p class="text-xs text-ocean-light/80 mt-0.5">
+                                    Turn on Away Mode to protect your Lotus petals without any missed-day deductions.
+                                </p>
+                            </div>
+                            <button id="journey-pause-btn" type="button" class="px-4 py-2 rounded-xl bg-white/12 hover:bg-white/20 text-ocean-light hover:text-white text-xs font-semibold border border-white/20 transition-all shrink-0 cursor-pointer">
+                                Pause Journey
+                            </button>
+                        </div>
+                    `;
+
+                const modalPauseBtn = document.getElementById('journey-pause-btn');
+                const modalResumeBtn = document.getElementById('journey-resume-btn');
+                if (modalPauseBtn) modalPauseBtn.addEventListener('click', pauseJourney);
+                if (modalResumeBtn) modalResumeBtn.addEventListener('click', () => resumeJourney(false));
+
+                const unlockedTotal = tierIndex + 1;
+                journeyUnlockedCount.textContent = `${unlockedTotal} / ${LOTUS_TIERS.length} Unlocked`;
+
+                journeyTiersGrid.innerHTML = LOTUS_TIERS.map((t, idx) => {
+                    const unlocked = completeLotuses >= t.unlockLotuses;
+                    const isCurrent = idx === tierIndex;
+                    return `
+                        <div class="rounded-2xl p-3.5 border text-center transition-all ${isCurrent ? 'bg-white/15 ring-1 ring-white/40' : unlocked ? 'bg-white/[0.07] border-white/15' : 'bg-black/20 border-white/10 opacity-55'}" style="${isCurrent ? `border-color: ${t.border}; box-shadow: 0 0 18px ${t.glow};` : ''}">
+                            <div class="flex justify-center mb-2 ${unlocked ? '' : 'grayscale opacity-65'}">
+                                ${createLotusSVG(t, 'w-11 h-11', false)}
+                            </div>
+                            <div class="text-xs font-semibold text-white truncate">${escapeHtml(t.name)}</div>
+                            <div class="text-[10px] text-ocean-light/70 mt-0.5">
+                                ${isCurrent ? 'Active Tier' : unlocked ? 'Unlocked' : `${t.unlockLotuses} ${t.unlockLotuses === 1 ? 'Lotus' : 'Lotuses'}`}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function openJourneyModal() {
+                if (journeyCloseTimeout) {
+                    clearTimeout(journeyCloseTimeout);
+                    journeyCloseTimeout = null;
+                }
+                renderLotusJourney();
+                journeyModal.classList.remove('hidden');
+                updateModalScrollLock();
+                requestAnimationFrame(() => {
+                    journeyModal.classList.remove('opacity-0');
+                    journeyContent.classList.remove('scale-95');
+                    journeyContent.classList.add('scale-100');
+                });
+            }
+
+            function closeJourneyModal() {
+                if (journeyCloseTimeout) {
+                    clearTimeout(journeyCloseTimeout);
+                }
+                journeyModal.classList.add('opacity-0');
+                journeyContent.classList.add('scale-95');
+                journeyContent.classList.remove('scale-100');
+                journeyCloseTimeout = setTimeout(() => {
+                    journeyModal.classList.add('hidden');
+                    journeyCloseTimeout = null;
+                    updateModalScrollLock();
+                }, 280);
+            }
+
+            petalTracker.addEventListener('click', openJourneyModal);
+            closeJourneyBtn.addEventListener('click', closeJourneyModal);
+            journeyModal.addEventListener('click', (e) => {
+                if (e.target === journeyModal) closeJourneyModal();
+            });
+
+            // =========================================================================
+            // 10. REFERENCES & SOURCES MODAL
+            // =========================================================================
+            const referencesModal = document.getElementById('references-modal');
+            const referencesContent = document.getElementById('references-content');
+            const closeReferencesBtn = document.getElementById('close-references-btn');
+            const openReferencesTriggers = document.querySelectorAll('.open-references-trigger');
+            let referencesCloseTimeout = null;
+
+            function updateModalScrollLock() {
+                const isAnyModalOpen =
+                    !journeyModal.classList.contains('hidden') ||
+                    !referencesModal.classList.contains('hidden');
+                document.body.classList.toggle('overflow-hidden', isAnyModalOpen);
+                document.documentElement.classList.toggle('overflow-hidden', isAnyModalOpen);
+            }
+
+            function openReferencesModal() {
+                if (referencesCloseTimeout) {
+                    clearTimeout(referencesCloseTimeout);
+                    referencesCloseTimeout = null;
+                }
+                referencesModal.classList.remove('hidden');
+                updateModalScrollLock();
+                requestAnimationFrame(() => {
+                    referencesModal.classList.remove('opacity-0');
+                    referencesContent.classList.remove('scale-95');
+                    referencesContent.classList.add('scale-100');
+                });
+            }
+
+            function closeReferencesModal() {
+                if (referencesCloseTimeout) {
+                    clearTimeout(referencesCloseTimeout);
+                }
+                referencesModal.classList.add('opacity-0');
+                referencesContent.classList.add('scale-95');
+                referencesContent.classList.remove('scale-100');
+                referencesCloseTimeout = setTimeout(() => {
+                    referencesModal.classList.add('hidden');
+                    referencesCloseTimeout = null;
+                    updateModalScrollLock();
+                }, 280);
+            }
+
+            openReferencesTriggers.forEach(btn => {
+                btn.addEventListener('click', openReferencesModal);
+            });
+            closeReferencesBtn.addEventListener('click', closeReferencesModal);
+            referencesModal.addEventListener('click', (e) => {
+                if (e.target === referencesModal) closeReferencesModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (!journeyModal.classList.contains('hidden')) closeJourneyModal();
+                    if (!referencesModal.classList.contains('hidden')) closeReferencesModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
